@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="vi" data-lang="vi"
+  data-title-vi="Giải pháp mô phỏng antenna – ANT-P"
+  data-title-en="Antenna simulation solution – ANT-P"
+  data-desc-vi="Giới thiệu giải pháp thiết kế và mô phỏng antenna của ANT-P trên nền tảng AntennaSim: 5 bộ giải, nhập KiCad và STEP, cổng mode, tối ưu, mạch phối hợp, số liệu kiểm chứng."
+  data-desc-en="ANT-P antenna design and simulation solution on the AntennaSim platform: five solvers, KiCad and STEP import, mode ports, optimization, matching networks, validation data.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giải pháp mô phỏng antenna – ANT-P</title>
+<meta name="description" content="Giới thiệu giải pháp thiết kế và mô phỏng antenna của ANT-P trên nền tảng AntennaSim: 5 bộ giải, nhập KiCad và STEP, cổng mode, tối ưu, mạch phối hợp, số liệu kiểm chứng.">
+<link rel="canonical" href="https://ant-p.com/simulation.html">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="ANT-P – Antenna simulation solution">
+<meta property="og:image" content="https://ant-p.com/assets/img/pattern3d-patch.webp">
+<meta name="theme-color" content="#15233F">
+<script>
+(function(){var l="vi";try{var q=new URLSearchParams(location.search).get("lang");var s=null;try{s=localStorage.getItem("antp-lang");}catch(e){}if(q==="vi"||q==="en")l=q;else if(s==="vi"||s==="en")l=s;else if(!/^vi/i.test(navigator.language||""))l="en";}catch(e){}document.documentElement.setAttribute("data-lang",l);document.documentElement.setAttribute("lang",l);})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main"><span data-l="vi">Bỏ qua tới nội dung</span><span data-l="en">Skip to content</span></a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="ANT-P">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="25" r="13" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.6"/><circle cx="20" cy="25" r="6.5" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.6"/><path d="M20 25C5 21 4 7 20 7s15 14 0 18z" fill="#C2362F"/><circle cx="20" cy="25" r="2.3" fill="currentColor"/></svg>
+      <span class="brand-name">ANT-P</span>
+      <span class="brand-tag">Antenna Provider</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="./#services"><span data-l="vi">Dịch vụ</span><span data-l="en">Services</span></a>
+      <a href="simulation.html" aria-current="page"><span data-l="vi">Giải pháp mô phỏng</span><span data-l="en">Simulation solution</span></a>
+      <a href="./#validation"><span data-l="vi">Kiểm chứng</span><span data-l="en">Validation</span></a>
+      <a href="./#contact"><span data-l="vi">Liên hệ</span><span data-l="en">Contact</span></a>
+      <span class="lang" role="group" aria-label="Language / Ngôn ngữ">
+        <button type="button" data-set-lang="vi" aria-pressed="true">VI</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <div class="print-only print-head">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="25" r="13" fill="none" stroke="#15233F" stroke-opacity=".3" stroke-width="1.6"/><circle cx="20" cy="25" r="6.5" fill="none" stroke="#15233F" stroke-opacity=".3" stroke-width="1.6"/><path d="M20 25C5 21 4 7 20 7s15 14 0 18z" fill="#C2362F"/><circle cx="20" cy="25" r="2.3" fill="#15233F"/></svg>
+    <b>ANT-P</b><span>Antenna Provider</span>
+    <span class="right">ant-p.com<br>contact@ant-p.com</span>
+  </div>
+
+  <header class="doc-head">
+    <h1>
+      <span data-l="vi">Giải pháp thiết kế và mô phỏng antenna</span>
+      <span data-l="en">Antenna design and simulation solution</span>
+    </h1>
+    <p class="lead" data-l="vi">ANT-P dùng AntennaSim – phần mềm mô phỏng điện từ do chúng tôi phát triển – để thiết kế antenna và trả lời trước câu hỏi “antenna này có chạy trong sản phẩm của tôi không”, trước khi làm mẫu.</p>
+    <p class="lead" data-l="en">ANT-P uses AntennaSim – electromagnetic simulation software we develop ourselves – to design antennas and answer “will this antenna work in my product?” before any prototype is built.</p>
+    <div class="actions no-print">
+      <a class="btn btn-primary" data-l="vi" href="docs/ANT-P_Giai_phap_mo_phong_VI.pdf" download>Tải bản PDF</a>
+      <a class="btn btn-primary" data-l="en" href="docs/ANT-P_Simulation_Solution_EN.pdf" download>Download PDF</a>
+      <a class="btn btn-ghost" href="./#contact"><span data-l="vi">Trao đổi về dự án</span><span data-l="en">Discuss your project</span></a>
+    </div>
+  </header>
+
+  <div class="doc">
+    <nav class="toc" aria-label="Contents">
+      <ol>
+        <li><a href="#overview"><span data-l="vi">Tổng quan</span><span data-l="en">Overview</span></a></li>
+        <li><a href="#why"><span data-l="vi">Vì sao mô phỏng trước</span><span data-l="en">Why simulate first</span></a></li>
+        <li><a href="#solvers"><span data-l="vi">Bộ giải</span><span data-l="en">Solvers</span></a></li>
+        <li><a href="#model"><span data-l="vi">Mô hình và dữ liệu</span><span data-l="en">Models and data</span></a></li>
+        <li><a href="#results"><span data-l="vi">Kết quả</span><span data-l="en">Results</span></a></li>
+        <li><a href="#optimize"><span data-l="vi">Tối ưu và phối hợp</span><span data-l="en">Optimization and matching</span></a></li>
+        <li><a href="#validation"><span data-l="vi">Kiểm chứng</span><span data-l="en">Validation</span></a></li>
+        <li><a href="#engage"><span data-l="vi">Hình thức hợp tác</span><span data-l="en">Ways to work with us</span></a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <section id="overview">
+        <h2><span data-l="vi">Tổng quan</span><span data-l="en">Overview</span></h2>
+        <p data-l="vi">AntennaSim là phần mềm mô phỏng điện từ toàn sóng dành cho antenna và mạch cao tần. Một dự án chứa hình học, vật liệu, cổng và thiết lập bộ giải; cùng một mô hình có thể chạy bằng nhiều phương pháp số khác nhau để đối chiếu. Lõi tính toán viết bằng C++ đa luồng, giao diện có tiếng Việt và tiếng Anh, đổi ngay khi đang chạy.</p>
+        <p data-l="en">AntennaSim is full-wave electromagnetic simulation software for antennas and RF structures. A project holds geometry, materials, ports and solver settings; the same model can be run with different numerical methods for cross-checking. The compute cores are multithreaded C++, and the interface switches between Vietnamese and English at any time.</p>
+        <figure class="window">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/img/ui-pattern-en.webp" width="1500" height="920" alt="AntennaSim: radiation pattern cuts and far-field table">
+        </figure>
+        <figcaption><span data-l="vi">Mặt cắt búp sóng và bảng thông số trường xa của một dipole.</span><span data-l="en">Pattern cuts and far-field table for a dipole.</span></figcaption>
+      </section>
+
+      <section id="why">
+        <h2><span data-l="vi">Vì sao mô phỏng trước khi làm mẫu</span><span data-l="en">Why simulate before prototyping</span></h2>
+        <ul>
+          <li data-l="vi"><b>Ít vòng làm mẫu hơn.</b> Antenna lệch tần do mặt đất, vỏ nhựa hay linh kiện lân cận được phát hiện trên máy tính, không phải sau khi đặt mạch in.</li>
+          <li data-l="en"><b>Fewer prototype spins.</b> Detuning caused by the ground plane, plastic housing or nearby parts shows up on the computer, not after boards are ordered.</li>
+          <li data-l="vi"><b>Thấy được điều đo không thấy.</b> Dòng điện trên mặt kim loại, trường gần, tổn hao theo vùng chỉ ra vì sao antenna kém và nên sửa ở đâu.</li>
+          <li data-l="en"><b>See what a measurement cannot.</b> Surface currents, near fields and loss maps show why an antenna underperforms and where to fix it.</li>
+          <li data-l="vi"><b>Quyết định có số liệu.</b> So sánh vị trí đặt, kích thước bo hay loại antenna bằng cùng một thước đo trước khi chốt thiết kế.</li>
+          <li data-l="en"><b>Decisions backed by data.</b> Compare placements, board sizes or antenna types on the same footing before the design is frozen.</li>
+        </ul>
+      </section>
+
+      <section id="solvers">
+        <h2><span data-l="vi">Năm bộ giải trong một phần mềm</span><span data-l="en">Five solvers in one tool</span></h2>
+        <p data-l="vi">Mỗi phương pháp số có thế mạnh riêng. Chọn đúng bộ giải giúp kết quả nhanh hơn và đối chiếu chéo giúp tin được kết quả.</p>
+        <p data-l="en">Each numerical method has its own strengths. The right solver gives faster answers, and cross-checking between solvers makes the answers trustworthy.</p>
+        <table class="kv">
+          <thead><tr>
+            <th scope="col"><span data-l="vi">Bộ giải</span><span data-l="en">Solver</span></th>
+            <th scope="col"><span data-l="vi">Phương pháp và thế mạnh</span><span data-l="en">Method and strengths</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><th scope="row">FDTD</th>
+              <td><span data-l="vi">Miền thời gian trên lưới Yee không đều, lõi C++ / OpenMP. Băng rộng trong một lần chạy; lưới conformal Dey–Mittra cho kim loại cong và xiên, có kiểm ổn định tự động; điện môi tán sắc (tanδ hằng trong dải); đồng tổn hao; dây mảnh có bán kính; mặt phẳng đối xứng giảm 2–8 lần số ô; linh kiện RLC đặt thẳng trong mô hình 3D.</span><span data-l="en">Time domain on a non-uniform Yee grid, C++ / OpenMP core. Broadband in one run; Dey–Mittra conformal meshing for curved and slanted metal with automatic stability checks; dispersive dielectrics (constant tanδ across the band); lossy copper; thin wires with radius; symmetry planes that cut cell count 2–8×; lumped RLC parts placed directly in the 3D model.</span></td></tr>
+            <tr><th scope="row"><span data-l="vi">MoM dây</span><span data-l="en">Wire MoM</span></th>
+              <td><span data-l="vi">Phương pháp moment miền tần số cho antenna dây: dipole, Yagi, xoắn, vòng, antenna HF; tải RLC và đường truyền; mặt đất lý tưởng. Nhanh hơn FDTD hàng chục lần; nhập / xuất deck NEC-2.</span><span data-l="en">Frequency-domain method of moments for wire antennas: dipoles, Yagis, helices, loops, HF antennas; RLC loads and transmission lines; perfect ground. Tens of times faster than FDTD; NEC-2 deck import / export.</span></td></tr>
+            <tr><th scope="row"><span data-l="vi">MoM mặt (RWG)</span><span data-l="en">Surface MoM (RWG)</span></th>
+              <td><span data-l="vi">Cho cấu trúc kim loại: tấm, khối, monopole trên mặt đất hữu hạn, tấm phản xạ. Không cần lưới không khí; tính được dòng mặt, điện tích và trường gần.</span><span data-l="en">For metal structures: plates, solids, monopoles on finite ground, reflectors. No air mesh; surface currents, charges and near fields.</span></td></tr>
+            <tr><th scope="row"><span data-l="vi">MoM phẳng</span><span data-l="en">Planar MoM</span></th>
+              <td><span data-l="vi">Mạch microstrip và patch trên đế, dùng hàm Green nhiều lớp; cổng có hiệu chuẩn, tự đo trở kháng đường truyền và ε hiệu dụng; quét tần số thích nghi.</span><span data-l="en">Microstrip circuits and patches on a substrate using layered Green's functions; calibrated ports that extract line impedance and effective ε; adaptive frequency sweep.</span></td></tr>
+            <tr><th scope="row">DGTD</th>
+              <td><span data-l="vi">Galerkin gián đoạn miền thời gian trên lưới tứ diện bậc 1–3, bước thời gian cục bộ; lưới bám đúng hình học cong. Dùng làm bộ giải miền thời gian thứ hai để đối chiếu FDTD.</span><span data-l="en">Discontinuous Galerkin time domain on order 1–3 tetrahedral meshes with local time stepping; the mesh follows curved geometry exactly. Used as a second time-domain solver to cross-check FDTD.</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="model">
+        <h2><span data-l="vi">Dựng mô hình và nhập dữ liệu</span><span data-l="en">Building models and importing data</span></h2>
+        <ul>
+          <li data-l="vi"><b>Bo mạch KiCad</b> (KiCad 6–10): đường mạch, pad, via (kể cả via mù / chôn), vùng đồng, viền bo và stackup thật; đã thử với bo HDI 10 lớp, 118 nghìn đối tượng đồng. Chọn net antenna để làm mịn lưới cục bộ.</li>
+          <li data-l="en"><b>KiCad boards</b> (KiCad 6–10): tracks, pads, vias (including blind / buried), zones, board outline and the real stackup; tested on a 10-layer HDI board with 118 thousand copper objects. Pick the antenna net to refine the mesh locally.</li>
+          <li data-l="vi"><b>Khối 3D:</b> nhân CAD OpenCASCADE / FreeCAD nhúng sẵn – nhập / xuất STEP, IGES, BREP; hộp, trụ, cầu, nón, xuyến, dây xoắn; phép hợp / trừ / giao, bo tròn, vát cạnh.</li>
+          <li data-l="en"><b>3D solids:</b> built-in OpenCASCADE / FreeCAD kernel – STEP, IGES, BREP import / export; boxes, cylinders, spheres, cones, tori, helices; union / subtract / intersect, fillets, chamfers.</li>
+          <li data-l="vi"><b>Mẫu có tham số</b> cho dipole, monopole, patch, IFA, patch cấp microstrip, đường coax, CPW, ống dẫn sóng, loa; máy tính antenna cho kích thước ban đầu.</li>
+          <li data-l="en"><b>Parametric templates</b> for dipole, monopole, patch, IFA, microstrip-fed patch, coax, CPW, waveguide and horn; an antenna calculator for starting dimensions.</li>
+          <li data-l="vi"><b>Cổng:</b> lumped (chọn 2 điểm trên mô hình), wave port microstrip có dời mặt tham chiếu, cổng mode 2D cho coax / CPW, mode TE / TM và mode lai của ống dẫn sóng, nhiều mode trên một cổng.</li>
+          <li data-l="en"><b>Ports:</b> lumped (pick two points on the model), microstrip wave ports with de-embedding, 2D mode ports for coax / CPW, TE / TM and hybrid waveguide modes, multiple modes per port.</li>
+          <li data-l="vi"><b>Vật liệu:</b> thư viện FR4, Rogers RO4003C / RO4350B / RT5880, PTFE, alumina, nhựa ABS / PC, thủy tinh; thêm vật liệu theo ε<sub>r</sub>, tanδ, độ dẫn điện.</li>
+          <li data-l="en"><b>Materials:</b> library with FR4, Rogers RO4003C / RO4350B / RT5880, PTFE, alumina, ABS / PC plastics, glass; add your own by ε<sub>r</sub>, tanδ and conductivity.</li>
+        </ul>
+        <div class="two">
+          <img src="assets/img/patch-microstrip.webp" width="893" height="669" loading="lazy" alt="Microstrip-fed patch / Patch cấp microstrip">
+          <img src="assets/img/waveguide-ports.webp" width="781" height="586" loading="lazy" alt="Waveguide with mode ports / Ống dẫn sóng với cổng mode">
+        </div>
+      </section>
+
+      <section id="results">
+        <h2><span data-l="vi">Kết quả nhận được</span><span data-l="en">Results you get</span></h2>
+        <ul>
+          <li data-l="vi"><b>Tham số mạch:</b> S-parameter nhiều cổng, Smith, VSWR, trở kháng, pha, trễ nhóm, băng thông −10 dB; xuất Touchstone sNp chuẩn hóa 50 Ω.</li>
+          <li data-l="en"><b>Network data:</b> multiport S-parameters, Smith chart, VSWR, impedance, phase, group delay, −10 dB bandwidth; Touchstone sNp export normalized to 50 Ω.</li>
+          <li data-l="vi"><b>Trường xa:</b> hệ số định hướng, độ lợi, độ lợi thực tế, hiệu suất bức xạ và tổng, độ rộng búp, F/B, búp phụ; phân cực Theta / Phi, LHCP / RHCP, Ludwig-3, tỉ số trục; búp sóng 3D phủ trên mô hình.</li>
+          <li data-l="en"><b>Far field:</b> directivity, gain, realized gain, radiation and total efficiency, beamwidth, F/B, sidelobes; Theta / Phi, LHCP / RHCP, Ludwig-3 and axial ratio; 3D patterns overlaid on the model.</li>
+          <li data-l="vi"><b>Trường và dòng:</b> E, H, mật độ công suất 3D; dòng mặt J<sub>s</sub>, dòng từ tương đương M<sub>s</sub>, điện tích mặt, bản đồ tổn hao kim loại; mũi tên véc-tơ, hoạt ảnh theo pha, đầu dò điểm; xuất CSV / VTK / GIF.</li>
+          <li data-l="en"><b>Fields and currents:</b> 3D E, H and power density; surface current J<sub>s</sub>, equivalent magnetic current M<sub>s</sub>, surface charge, metal-loss maps; vector arrows, phase animation, point probes; CSV / VTK / GIF export.</li>
+          <li data-l="vi"><b>Mảng antenna:</b> phản xạ chủ động khi quét búp, búp sóng mảng từ búp nhúng của từng phần tử.</li>
+          <li data-l="en"><b>Arrays:</b> active reflection versus scan angle, array patterns from embedded element patterns.</li>
+          <li data-l="vi"><b>Báo cáo</b> HTML tự động kèm hình và bảng số.</li>
+          <li data-l="en"><b>Reports</b> generated automatically as HTML with figures and tables.</li>
+        </ul>
+        <div class="two">
+          <img src="assets/img/pattern3d-patch.webp" width="872" height="654" loading="lazy" alt="3D gain pattern / Búp sóng 3D">
+          <img src="assets/img/field-patch.webp" width="791" height="593" loading="lazy" alt="Equivalent current map / Bản đồ dòng tương đương">
+        </div>
+      </section>
+
+      <section id="optimize">
+        <h2><span data-l="vi">Tối ưu và mạch phối hợp</span><span data-l="en">Optimization and matching</span></h2>
+        <ul>
+          <li data-l="vi"><b>Quét tham số và tối ưu</b> theo kích thước bất kỳ, với mục tiêu tần số cộng hưởng, |S11| tại một tần số hoặc |S11| dưới ngưỡng trong cả dải.</li>
+          <li data-l="en"><b>Parameter sweeps and optimization</b> over any dimension, targeting resonance, |S11| at a frequency or |S11| below a limit across a band.</li>
+          <li data-l="vi"><b>Lưới thích nghi:</b> tự làm mịn tới khi S11 không còn đổi quá ngưỡng.</li>
+          <li data-l="en"><b>Adaptive meshing:</b> refines until S11 stops changing beyond a tolerance.</li>
+          <li data-l="vi"><b>Sơ đồ mạch:</b> khối EM N cổng lấy từ mô hình 3D, ghép với R, L, C, RLC, đường truyền hoặc file .sNp của hãng; kéo thanh trượt để tinh chỉnh tức thì, tối ưu trong khoảng một giây mà không chạy lại mô phỏng 3D; tính độ lợi thực tế khi có mạch phối hợp.</li>
+          <li data-l="en"><b>Schematic:</b> an N-port EM block from the 3D model combined with R, L, C, RLC, transmission lines or vendor .sNp files; sliders tune values instantly and the optimizer finishes in about a second without re-running the 3D simulation; realized gain is computed with the matching network in place.</li>
+        </ul>
+      </section>
+
+      <section id="validation">
+        <h2><span data-l="vi">Số liệu kiểm chứng</span><span data-l="en">Validation data</span></h2>
+        <p data-l="vi">AntennaSim có bộ kiểm thử tự động chạy lại trước mỗi bản phát hành. Một số kết quả tiêu biểu:</p>
+        <p data-l="en">AntennaSim has an automated test suite that is re-run before every release. Representative results:</p>
+        <table class="kv">
+          <thead><tr>
+            <th scope="col"><span data-l="vi">Bài kiểm tra</span><span data-l="en">Test case</span></th>
+            <th scope="col">AntennaSim</th>
+            <th scope="col"><span data-l="vi">Tham chiếu</span><span data-l="en">Reference</span></th>
+            <th scope="col"><span data-l="vi">Sai lệch</span><span data-l="en">Deviation</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><th scope="row"><span data-l="vi">Dipole nửa sóng – D / độ rộng búp</span><span data-l="en">Half-wave dipole – D / beamwidth</span></th>
+              <td class="n"><span data-l="vi">2,15 dBi / 78°</span><span data-l="en">2.15 dBi / 78°</span></td><td><span data-l="vi">Lý thuyết</span><span data-l="en">Theory</span></td><td class="dev"><span data-l="vi">0,00 dB</span><span data-l="en">0.00 dB</span></td></tr>
+            <tr><th scope="row"><span data-l="vi">Loa hình chóp – D</span><span data-l="en">Pyramidal horn – D</span></th>
+              <td class="n"><span data-l="vi">14,8 dBi</span><span data-l="en">14.8 dBi</span></td><td><span data-l="vi">Balanis 14,5 dBi</span><span data-l="en">Balanis 14.5 dBi</span></td><td class="dev"><span data-l="vi">+0,3 dB</span><span data-l="en">+0.3 dB</span></td></tr>
+            <tr><th scope="row"><span data-l="vi">Coax PTFE 50 Ω – Z<sub>0</sub></span><span data-l="en">50 Ω PTFE coax – Z<sub>0</sub></span></th>
+              <td class="n"><span data-l="vi">50,1 Ω</span><span data-l="en">50.1 Ω</span></td><td><span data-l="vi">Công thức 50,0 Ω</span><span data-l="en">Formula 50.0 Ω</span></td><td class="dev"><span data-l="vi">+0,2 %</span><span data-l="en">+0.2 %</span></td></tr>
+            <tr><th scope="row"><span data-l="vi">Bậc coax 50 → 75 Ω – |S11|</span><span data-l="en">50 → 75 Ω coax step – |S11|</span></th>
+              <td class="n"><span data-l="vi">0,2054</span><span data-l="en">0.2054</span></td><td><span data-l="vi">Lý thuyết 0,2055</span><span data-l="en">Theory 0.2055</span></td><td class="dev"><span data-l="vi">−0,05 %</span><span data-l="en">−0.05 %</span></td></tr>
+            <tr><th scope="row"><span data-l="vi">WR-90 TE10 – tần số cắt</span><span data-l="en">WR-90 TE10 – cutoff</span></th>
+              <td class="n">FDTD</td><td><span data-l="vi">Giải tích</span><span data-l="en">Analytical</span></td><td class="dev"><span data-l="vi">−0,07 %</span><span data-l="en">−0.07 %</span></td></tr>
+            <tr><th scope="row"><span data-l="vi">Patch đa giác xoay 0–45° so lưới – f cộng hưởng</span><span data-l="en">Patch rotated 0–45° to the grid – resonance</span></th>
+              <td class="n">conformal</td><td><span data-l="vi">Mô hình thẳng trục</span><span data-l="en">Grid-aligned model</span></td><td class="dev"><span data-l="vi">0,4 % rms</span><span data-l="en">0.4 % rms</span></td></tr>
+            <tr><th scope="row"><span data-l="vi">Antenna patch – mô hình openEMS</span><span data-l="en">Patch antenna – openEMS model</span></th>
+              <td class="n">FDTD</td><td>openEMS</td><td class="dev"><span data-l="vi">+0,50 %</span><span data-l="en">+0.50 %</span></td></tr>
+            <tr><th scope="row"><span data-l="vi">Yagi 3 phần tử – D</span><span data-l="en">3-element Yagi – D</span></th>
+              <td class="n"><span data-l="vi">8,28 dBi</span><span data-l="en">8.28 dBi</span></td><td><span data-l="vi">NEC-2 7,95–8,11 dBi</span><span data-l="en">NEC-2 7.95–8.11 dBi</span></td><td class="dev"><span data-l="vi">+0,2…0,3 dB</span><span data-l="en">+0.2…0.3 dB</span></td></tr>
+            <tr><th scope="row"><span data-l="vi">Patch cấp microstrip – MoM phẳng so FDTD</span><span data-l="en">Microstrip-fed patch – planar MoM vs FDTD</span></th>
+              <td class="n"><span data-l="vi">2,4537 GHz</span><span data-l="en">2.4537 GHz</span></td><td><span data-l="vi">FDTD 2,4426 GHz</span><span data-l="en">FDTD 2.4426 GHz</span></td><td class="dev"><span data-l="vi">+0,45 %</span><span data-l="en">+0.45 %</span></td></tr>
+          </tbody>
+        </table>
+        <p data-l="vi"><b>Phạm vi hiện tại:</b> chạy trên CPU (chưa dùng GPU); MoM dùng ma trận đặc nên phù hợp cấu trúc vài bước sóng; cấu trúc rất lớn so với bước sóng (lắp trên xe, máy bay) chưa nằm trong phạm vi.</p>
+        <p data-l="en"><b>Current scope:</b> runs on CPU (no GPU yet); MoM uses dense matrices and suits structures of a few wavelengths; electrically very large platforms (vehicles, aircraft) are outside the current scope.</p>
+      </section>
+
+      <section id="engage">
+        <h2><span data-l="vi">Hình thức hợp tác</span><span data-l="en">Ways to work with us</span></h2>
+        <table class="kv">
+          <tbody>
+            <tr><th scope="row"><span data-l="vi">Dịch vụ mô phỏng</span><span data-l="en">Simulation service</span></th>
+              <td><span data-l="vi">Bạn gửi thiết kế (KiCad, STEP, bản vẽ); chúng tôi mô phỏng và gửi báo cáo, file Touchstone, búp sóng, nhận xét sửa đổi.</span><span data-l="en">You send your design (KiCad, STEP, drawings); we simulate it and return a report, Touchstone files, patterns and recommended changes.</span></td></tr>
+            <tr><th scope="row"><span data-l="vi">Thiết kế trọn gói</span><span data-l="en">Full design</span></th>
+              <td><span data-l="vi">Từ yêu cầu tới bàn giao: phương án, mô phỏng, mạch phối hợp, hỗ trợ đo mẫu, file sản xuất.</span><span data-l="en">From requirements to handover: concept, simulation, matching network, prototype measurement support, manufacturing files.</span></td></tr>
+            <tr><th scope="row"><span data-l="vi">Rà soát thiết kế</span><span data-l="en">Design review</span></th>
+              <td><span data-l="vi">Kiểm tra layout antenna và mạch phối hợp của bạn trước khi đặt mạch in.</span><span data-l="en">A check of your antenna layout and matching network before boards are ordered.</span></td></tr>
+            <tr><th scope="row"><span data-l="vi">Trình diễn AntennaSim</span><span data-l="en">AntennaSim demonstration</span></th>
+              <td><span data-l="vi">Buổi giới thiệu phần mềm trên chính bài toán của bạn, theo yêu cầu.</span><span data-l="en">A walkthrough of the software on your own problem, on request.</span></td></tr>
+          </tbody>
+        </table>
+        <div class="print-contact">
+          <p><b><span data-l="vi">Liên hệ:</span><span data-l="en">Contact:</span></b> contact@ant-p.com <span aria-hidden="true">|</span> ant-p.com</p>
+        </div>
+        <div class="actions no-print" style="margin-top:22px">
+          <a class="btn btn-primary" href="mailto:contact@ant-p.com?subject=ANT-P%20simulation"><span data-l="vi">Gửi email cho chúng tôi</span><span data-l="en">Email us</span></a>
+        </div>
+      </section>
+    </article>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="ANT-P">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="25" r="13" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.6"/><circle cx="20" cy="25" r="6.5" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.6"/><path d="M20 25C5 21 4 7 20 7s15 14 0 18z" fill="#E0463D"/><circle cx="20" cy="25" r="2.3" fill="currentColor"/></svg>
+      <span class="brand-name">ANT-P</span>
+    </a>
+    <span>© <span data-year>2026</span> ANT-P Antenna Provider</span>
+    <span class="right"><a href="./"><span data-l="vi">Trang chủ</span><span data-l="en">Home</span></a></span>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
