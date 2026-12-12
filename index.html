@@ -38,6 +38,7 @@
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span data-l="vi">Menu</span><span data-l="en">Menu</span></button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#services"><span data-l="vi">Dịch vụ</span><span data-l="en">Services</span></a>
+      <a href="#projects" id="nav-projects" hidden><span data-l="vi">Dự án</span><span data-l="en">Projects</span></a>
       <a href="#antennasim">AntennaSim</a>
       <a href="#process"><span data-l="vi">Quy trình</span><span data-l="en">Process</span></a>
       <a href="#validation"><span data-l="vi">Kiểm chứng</span><span data-l="en">Validation</span></a>
@@ -133,6 +134,28 @@
   </div>
 </section>
 
+<!-- Du an thuc te: noi dung nap luc chay tu assets/data/projects.json (tao bang tools/prep_photos.py).
+     File rong / thieu -> ca muc nay va lien ket "Du an" tren menu deu an. -->
+<section class="band projects" id="projects" aria-labelledby="projects-title" hidden>
+  <div class="wrap">
+    <h2 id="projects-title"><span data-l="vi">Dự án thực tế</span><span data-l="en">Real projects</span></h2>
+    <p class="intro" data-l="vi">Ảnh chụp thật antenna, mạch in, sản phẩm RF, dự án và phép đo của ANT-P. Chọn một ảnh để xem lớn.</p>
+    <p class="intro" data-l="en">Real photos of ANT-P antennas, circuit boards, RF products, projects and measurements. Select a photo to enlarge it.</p>
+    <div class="pj-filter" role="group" data-aria-vi="Lọc theo nhóm" data-aria-en="Filter by category" aria-label="Lọc theo nhóm">
+      <button type="button" data-cat="all" aria-pressed="true"><span data-l="vi">Tất cả</span><span data-l="en">All</span><small></small></button>
+      <button type="button" data-cat="antenna" aria-pressed="false">Antenna<small></small></button>
+      <button type="button" data-cat="pcb" aria-pressed="false">PCB<small></small></button>
+      <button type="button" data-cat="rf" aria-pressed="false"><span data-l="vi">Sản phẩm RF</span><span data-l="en">RF products</span><small></small></button>
+      <button type="button" data-cat="projects" aria-pressed="false"><span data-l="vi">Dự án</span><span data-l="en">Projects</span><small></small></button>
+      <button type="button" data-cat="testing" aria-pressed="false"><span data-l="vi">Đo kiểm</span><span data-l="en">Testing</span><small></small></button>
+    </div>
+    <ul class="pj-grid" id="pj-grid"></ul>
+    <div class="pj-more">
+      <button class="btn btn-ghost" type="button" id="pj-more" hidden><span data-l="vi">Xem thêm</span><span data-l="en">Show more</span> <small></small></button>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="antennasim">
   <div class="wrap">
     <h2><span data-l="vi">AntennaSim – nền tảng mô phỏng của chúng tôi</span><span data-l="en">AntennaSim – our simulation platform</span></h2>
@@ -206,6 +229,14 @@
       <li><img src="assets/img/helix.webp" width="893" height="669" loading="lazy" alt=""><span data-l="vi">Búp sóng antenna xoắn (MoM)</span><span data-l="en">Helix antenna pattern (MoM)</span></li>
       <li><img src="assets/img/cad-solids.webp" width="644" height="483" loading="lazy" alt=""><span data-l="vi">Nhân CAD: khối cong và phép boolean</span><span data-l="en">CAD kernel: curved solids and booleans</span></li>
     </ul>
+
+    <!-- Demo mo phong: danh sach clip lay tu assets/media/manifest.json; thieu file -> khoi nay an -->
+    <div class="demos" id="sim-demos" hidden>
+      <h3 class="table-title" id="demos-title"><span data-l="vi">Demo mô phỏng</span><span data-l="en">Simulation demos</span></h3>
+      <p class="demos-note" data-l="vi">Các đoạn phim ngắn xuất trực tiếp từ AntennaSim.</p>
+      <p class="demos-note" data-l="en">Short clips exported directly from AntennaSim.</p>
+      <ul class="demo-grid" id="demo-grid" aria-labelledby="demos-title"></ul>
+    </div>
 
     <div class="more">
       <a class="btn btn-ghost" href="simulation.html"><span data-l="vi">Đọc giới thiệu giải pháp mô phỏng</span><span data-l="en">Read the simulation solution overview</span></a>
@@ -385,6 +416,26 @@
     <span class="right"><a href="simulation.html"><span data-l="vi">Giải pháp mô phỏng</span><span data-l="en">Simulation solution</span></a></span>
   </div>
 </footer>
+
+<!-- hop xem anh lon (muc Du an thuc te) -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-cap" hidden>
+  <div class="lb-top">
+    <p class="lb-count" id="lb-count"></p>
+    <button class="lb-btn lb-close" type="button" data-aria-vi="Đóng" data-aria-en="Close" aria-label="Đóng">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="lb-stage">
+    <div class="lb-media" id="lb-media"></div>
+    <button class="lb-btn lb-prev" type="button" data-aria-vi="Ảnh trước" data-aria-en="Previous photo" aria-label="Ảnh trước">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="lb-btn lb-next" type="button" data-aria-vi="Ảnh sau" data-aria-en="Next photo" aria-label="Ảnh sau">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <p class="lb-cap" id="lb-cap"></p>
+</div>
 
 <script src="assets/js/site.js"></script>
 </body>

@@ -42,6 +42,7 @@ a:hover { color: var(--red); }
 .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
 .skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; z-index: 50; }
 .skip:focus { left: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- dau trang ---------- */
 .site-head {
@@ -181,6 +182,80 @@ figcaption { font-size: 0.875rem; color: var(--ink-3); margin-top: 10px; line-he
 
 .more { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
+/* khoi chi hien khi co du lieu (JS bo thuoc tinh hidden) */
+.projects[hidden], .demos[hidden], .nav a[hidden], .lb[hidden], .lb [hidden], .pj-filter[hidden], .pj-filter [hidden], .pj-more [hidden] { display: none !important; }
+
+/* du an thuc te: nut loc + luoi anh (cung kieu nut voi tab bup song) */
+.pj-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 24px; }
+.pj-filter button {
+  font: inherit; font-size: 0.875rem; font-weight: 600; color: var(--ink-2); background: var(--surface);
+  border: 1px solid var(--grid); border-radius: 6px; padding: 7px 13px; cursor: pointer;
+}
+.pj-filter button:hover { color: var(--ink); border-color: var(--ink-3); }
+.pj-filter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pj-filter small, .pj-more small { font-size: 0.75rem; font-weight: 500; margin-left: 6px; opacity: 0.7; font-variant-numeric: tabular-nums; }
+.pj-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 14px; margin: 0; padding: 0; list-style: none; }
+.pj-item {
+  display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; font: inherit; color: inherit;
+  text-align: left; cursor: zoom-in; border-radius: 8px;
+}
+.pj-ph { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; border: 1px solid var(--grid); background: #EEF1F4; }
+.pj-ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+.pj-item:hover .pj-ph img { transform: scale(1.03); }
+.pj-play {
+  position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
+  background: rgba(21, 35, 63, 0.78); display: grid; place-items: center;
+}
+.pj-play::before { content: ""; margin-left: 4px; border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent #fff; }
+.pj-kick { display: block; margin-top: 9px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--red-ink); }
+.pj-cap { display: block; font-size: 0.8125rem; color: var(--ink-2); margin-top: 8px; line-height: 1.35; }
+.pj-kick ~ .pj-cap { margin-top: 2px; }
+.pj-more { display: flex; justify-content: center; margin-top: 30px; }
+
+/* demo mo phong: video lap, tu chay khi nhin thay */
+.demos-note { color: var(--ink-2); margin: 0 0 18px; font-size: 0.9375rem; }
+.demo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 18px; margin: 0; padding: 0; list-style: none; }
+.demo-media { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; border: 1px solid #C3CBD2; background: #0F1A2E; }
+.demo-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.demo-btn {
+  position: absolute; right: 10px; bottom: 10px; width: 36px; height: 36px; border-radius: 50%; border: 0; padding: 0;
+  background: rgba(21, 35, 63, 0.72); color: #fff; cursor: pointer; display: grid; place-items: center;
+}
+.demo-btn:hover { background: var(--ink); }
+.demo-btn svg { width: 16px; height: 16px; fill: currentColor; }
+.demo-btn.big { right: auto; bottom: auto; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; }
+.demo-btn.big svg { width: 22px; height: 22px; }
+.demo h4 { font-size: 1rem; line-height: 1.3; margin: 12px 0 4px; font-weight: 650; letter-spacing: -0.01em; }
+.demo p { margin: 0; font-size: 0.875rem; color: var(--ink-2); line-height: 1.45; }
+.demo-kv { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--grid); }
+.demo-kv div { display: flex; flex-direction: column; }
+.demo-kv dt { font-size: 0.75rem; color: var(--ink-3); font-weight: 500; }
+.demo-kv dd { margin: 0; font-weight: 700; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+
+/* hop xem anh lon */
+html.lb-open { overflow: hidden; }
+.lb {
+  position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column;
+  background: rgba(11, 19, 36, 0.975); color: #E9EDF4;
+}
+.lb-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px var(--gutter); }
+.lb-count { margin: 0; font-size: 0.875rem; color: #93A1BA; font-variant-numeric: tabular-nums; }
+.lb-stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 clamp(12px, 7vw, 96px); }
+.lb-media { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.lb-media img, .lb-media video { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 4px; background: #0F1A2E; }
+.lb-cap { margin: 0 auto; padding: 12px var(--gutter) 22px; max-width: 80ch; text-align: center; font-size: 0.9375rem; color: #D6DDEA; line-height: 1.45; }
+.lb-cap .pj-kick { display: inline; margin: 0 8px 0 0; color: #F08A80; }
+.lb-btn {
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); padding: 0; cursor: pointer;
+  background: rgba(21, 35, 63, 0.7); color: #fff; display: grid; place-items: center;
+}
+.lb-btn:hover { background: var(--night-2); border-color: rgba(255, 255, 255, 0.5); }
+.lb-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lb-prev, .lb-next { position: absolute; top: 50%; margin-top: -22px; }
+.lb-prev { left: clamp(4px, 2vw, 28px); }
+.lb-next { right: clamp(4px, 2vw, 28px); }
+.lb :focus-visible { outline-color: #fff; }
+
 /* quy trinh: day buoc co so thu tu (noi dung la trinh tu that) */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; counter-reset: step; position: relative; }
 .steps::before { content: ""; position: absolute; left: 18px; right: 18px; top: 18px; height: 1.5px; background: var(--grid); }
@@ -263,6 +338,8 @@ figcaption { font-size: 0.875rem; color: var(--ink-3); margin-top: 10px; line-he
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 34px; }
   .steps::before { display: none; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pj-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .doc { grid-template-columns: minmax(0, 1fr); }
   .toc { display: none; }
 }
@@ -281,6 +358,10 @@ figcaption { font-size: 0.875rem; color: var(--ink-3); margin-top: 10px; line-he
   .steps { grid-template-columns: minmax(0, 1fr); }
   .gallery li.wide { grid-column: span 2; grid-row: auto; }
   .gallery li.wide img { height: auto; aspect-ratio: 4 / 3; }
+  .pj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  .demo-grid { grid-template-columns: minmax(0, 1fr); }
+  .lb-stage { padding: 0 8px; }
+  .lb-prev, .lb-next { width: 40px; height: 40px; margin-top: -20px; }
   .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .doc .two { grid-template-columns: 1fr; }
   .solvers thead { display: none; }
@@ -292,6 +373,8 @@ figcaption { font-size: 0.875rem; color: var(--ink-3); margin-top: 10px; line-he
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .pj-ph img { transition: none; }
+  .pj-item:hover .pj-ph img { transform: none; }
 }
 
 /* ---------- in / xuat PDF (trang giai phap mo phong) ---------- */

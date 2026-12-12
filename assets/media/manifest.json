@@ -1,0 +1,203 @@
+{
+ "clips": [
+  {
+   "name": "patch-current",
+   "title_vi": "Dòng điện bề mặt trên anten patch",
+   "title_en": "Surface current on a patch antenna",
+   "caption_vi": "Dòng điện mặt tức thời trên anten patch vi dải 2,45 GHz (đế Rogers RO4003C) tại tần số cộng hưởng, mô phỏng FDTD bằng AntennaSim. Dòng mạnh nhất ở giữa chiều dài cộng hưởng và đổi chiều mỗi nửa chu kỳ; trên đường cấp, sóng chạy vào patch.",
+   "caption_en": "Instantaneous surface current on a 2.45 GHz inset-fed microstrip patch (Rogers RO4003C) at resonance, simulated with AntennaSim FDTD. The current peaks at the middle of the resonant length and reverses every half cycle; a travelling wave runs along the feed line.",
+   "highlights": [
+    {
+     "label_vi": "Cộng hưởng",
+     "label_en": "Resonance",
+     "value": "2.45",
+     "unit": "GHz"
+    },
+    {
+     "label_vi": "S11 nhỏ nhất",
+     "label_en": "Minimum S11",
+     "value": "−17.7",
+     "unit": "dB"
+    },
+    {
+     "label_vi": "Độ lợi",
+     "label_en": "Gain",
+     "value": "6.2",
+     "unit": "dBi"
+    },
+    {
+     "label_vi": "Hiệu suất bức xạ",
+     "label_en": "Radiation efficiency",
+     "value": "83",
+     "unit": "%"
+    }
+   ],
+   "duration_s": 8.0,
+   "width": 1280,
+   "height": 720,
+   "files": {
+    "mp4": "patch-current.mp4",
+    "webm": "patch-current.webm",
+    "poster": "patch-current-poster.webp"
+   }
+  },
+  {
+   "name": "pattern-3d",
+   "title_vi": "Đồ thị bức xạ 3D",
+   "title_en": "3D radiation pattern",
+   "caption_vi": "Đồ thị độ lợi 3D của anten Yagi-Uda 12 phần tử 2,45 GHz, tính bằng MoM dây của AntennaSim: búp chính hẹp 14,2 dBi, tỉ số trước/sau 26 dB, các búp phụ nhỏ quanh trục.",
+   "caption_en": "3D gain pattern of a 12-element 2.45 GHz Yagi-Uda antenna computed with AntennaSim wire MoM: a narrow 14.2 dBi main beam, 26 dB front-to-back ratio and small side lobes.",
+   "highlights": [
+    {
+     "label_vi": "Độ lợi",
+     "label_en": "Gain",
+     "value": "14.2",
+     "unit": "dBi"
+    },
+    {
+     "label_vi": "Tỉ số trước/sau",
+     "label_en": "Front-to-back",
+     "value": "26.5",
+     "unit": "dB"
+    },
+    {
+     "label_vi": "Độ rộng búp −3 dB",
+     "label_en": "−3 dB beamwidth",
+     "value": "36° / 39°",
+     "unit": ""
+    },
+    {
+     "label_vi": "Thời gian giải",
+     "label_en": "Solve time",
+     "value": "2.7",
+     "unit": "s"
+    }
+   ],
+   "duration_s": 10.0,
+   "width": 1280,
+   "height": 720,
+   "files": {
+    "mp4": "pattern-3d.mp4",
+    "webm": "pattern-3d.webm",
+    "poster": "pattern-3d-poster.webp"
+   }
+  },
+  {
+   "name": "field-wave",
+   "title_vi": "Sóng điện từ lan ra từ dipole",
+   "title_en": "Waves radiating from a dipole",
+   "caption_vi": "Điện trường quanh dipole nửa bước sóng 2,45 GHz trên mặt cắt chứa dipole, tính bằng MoM dây của AntennaSim; theo pha ωt, các mặt sóng tách khỏi anten và lan ra ngoài, không bức xạ dọc trục dipole.",
+   "caption_en": "Electric field around a 2.45 GHz half-wave dipole on a cut plane containing the dipole, computed with AntennaSim wire MoM; as ωt advances, wavefronts detach from the antenna and travel outwards, with a null along the dipole axis.",
+   "highlights": [
+    {
+     "label_vi": "Trở kháng vào",
+     "label_en": "Input impedance",
+     "value": "74.5 + j1.1",
+     "unit": "Ω"
+    },
+    {
+     "label_vi": "S11 (50 Ω)",
+     "label_en": "S11 (50 Ω)",
+     "value": "−14.1",
+     "unit": "dB"
+    },
+    {
+     "label_vi": "Độ định hướng",
+     "label_en": "Directivity",
+     "value": "2.14",
+     "unit": "dBi"
+    }
+   ],
+   "duration_s": 8.0,
+   "width": 1280,
+   "height": 720,
+   "files": {
+    "mp4": "field-wave.mp4",
+    "webm": "field-wave.webm",
+    "poster": "field-wave-poster.webp"
+   }
+  },
+  {
+   "name": "array-scan",
+   "title_vi": "Quét búp sóng mảng anten",
+   "title_en": "Phased-array beam steering",
+   "caption_vi": "Mảng 8 anten patch 2,45 GHz quét búp sóng từ −45° đến +45° bằng lệch pha giữa các phần tử. Đồ thị bức xạ là tổ hợp các đồ thị nhúng của từng phần tử, mô phỏng FDTD đầy đủ cả ghép tương hỗ.",
+   "caption_en": "8-element 2.45 GHz patch array steering its beam from −45° to +45° by phasing the elements. The pattern is the superposition of FDTD-simulated embedded element patterns, including mutual coupling.",
+   "highlights": [
+    {
+     "label_vi": "Độ lợi thực khi quét 0°",
+     "label_en": "Realized gain at 0°",
+     "value": "14.0",
+     "unit": "dBi"
+    },
+    {
+     "label_vi": "Độ lợi thực khi quét 45°",
+     "label_en": "Realized gain at 45°",
+     "value": "11.8",
+     "unit": "dBi"
+    },
+    {
+     "label_vi": "Ghép giữa 2 phần tử kề",
+     "label_en": "Adjacent coupling",
+     "value": "−15.7",
+     "unit": "dB"
+    },
+    {
+     "label_vi": "Lưới FDTD (triệu ô)",
+     "label_en": "FDTD mesh (million cells)",
+     "value": "4.4",
+     "unit": ""
+    }
+   ],
+   "duration_s": 8.0,
+   "width": 1280,
+   "height": 720,
+   "files": {
+    "mp4": "array-scan.mp4",
+    "webm": "array-scan.webm",
+    "poster": "array-scan-poster.webp"
+   }
+  },
+  {
+   "name": "s11-converge",
+   "title_vi": "Tối ưu tự động tần số cộng hưởng",
+   "title_en": "Automatic resonance tuning",
+   "caption_vi": "Bộ tối ưu của AntennaSim chỉnh chiều dài patch qua 9 lần mô phỏng FDTD cho tới khi cộng hưởng rơi vào băng 2,4 GHz (vùng tô đỏ). Trục ngang: tần số (MHz), trục dọc: |S11| (dB).",
+   "caption_en": "AntennaSim's optimizer tunes the patch length over 9 FDTD runs until the resonance lands in the 2.4 GHz band (red). Horizontal axis: frequency (MHz); vertical axis: |S11| (dB).",
+   "highlights": [
+    {
+     "label_vi": "Số lần chạy FDTD",
+     "label_en": "FDTD runs",
+     "value": "9",
+     "unit": ""
+    },
+    {
+     "label_vi": "Chiều dài patch cuối",
+     "label_en": "Final patch length",
+     "value": "32.67",
+     "unit": "mm"
+    },
+    {
+     "label_vi": "Cộng hưởng đạt",
+     "label_en": "Resonance reached",
+     "value": "2.450",
+     "unit": "GHz"
+    },
+    {
+     "label_vi": "Tổng thời gian",
+     "label_en": "Total time",
+     "value": "369",
+     "unit": "s"
+    }
+   ],
+   "duration_s": 9.33,
+   "width": 1280,
+   "height": 720,
+   "files": {
+    "mp4": "s11-converge.mp4",
+    "webm": "s11-converge.webm",
+    "poster": "s11-converge-poster.webp"
+   }
+  }
+ ]
+}
