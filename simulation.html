@@ -2,13 +2,13 @@
 <html lang="vi" data-lang="vi"
   data-title-vi="Giải pháp mô phỏng antenna – ANT-P"
   data-title-en="Antenna simulation solution – ANT-P"
-  data-desc-vi="Giới thiệu giải pháp thiết kế và mô phỏng antenna của ANT-P trên nền tảng AntennaSim: 5 bộ giải, nhập KiCad và STEP, cổng mode, tối ưu, mạch phối hợp, số liệu kiểm chứng."
-  data-desc-en="ANT-P antenna design and simulation solution on the AntennaSim platform: five solvers, KiCad and STEP import, mode ports, optimization, matching networks, validation data.">
+  data-desc-vi="Giới thiệu giải pháp thiết kế và mô phỏng antenna của ANT-P trên nền tảng ANT-S: 5 bộ giải, nhập KiCad và STEP, cổng mode, tối ưu, mạch phối hợp, số liệu kiểm chứng."
+  data-desc-en="ANT-P antenna design and simulation solution on the ANT-S platform: five solvers, KiCad and STEP import, mode ports, optimization, matching networks, validation data.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Giải pháp mô phỏng antenna – ANT-P</title>
-<meta name="description" content="Giới thiệu giải pháp thiết kế và mô phỏng antenna của ANT-P trên nền tảng AntennaSim: 5 bộ giải, nhập KiCad và STEP, cổng mode, tối ưu, mạch phối hợp, số liệu kiểm chứng.">
+<meta name="description" content="Giới thiệu giải pháp thiết kế và mô phỏng antenna của ANT-P trên nền tảng ANT-S: 5 bộ giải, nhập KiCad và STEP, cổng mode, tối ưu, mạch phối hợp, số liệu kiểm chứng.">
 <link rel="canonical" href="https://ant-p.com/simulation.html">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="ANT-P – Antenna simulation solution">
@@ -60,8 +60,8 @@
       <span data-l="vi">Giải pháp thiết kế và mô phỏng antenna</span>
       <span data-l="en">Antenna design and simulation solution</span>
     </h1>
-    <p class="lead" data-l="vi">ANT-P dùng AntennaSim – phần mềm mô phỏng điện từ do chúng tôi phát triển – để thiết kế antenna và trả lời trước câu hỏi “antenna này có chạy trong sản phẩm của tôi không”, trước khi làm mẫu.</p>
-    <p class="lead" data-l="en">ANT-P uses AntennaSim – electromagnetic simulation software we develop ourselves – to design antennas and answer “will this antenna work in my product?” before any prototype is built.</p>
+    <p class="lead" data-l="vi">ANT-P dùng ANT-S – phần mềm mô phỏng điện từ do chúng tôi phát triển – để thiết kế antenna và trả lời trước câu hỏi “antenna này có chạy trong sản phẩm của tôi không”, trước khi làm mẫu.</p>
+    <p class="lead" data-l="en">ANT-P uses ANT-S – electromagnetic simulation software we develop ourselves – to design antennas and answer “will this antenna work in my product?” before any prototype is built.</p>
     <div class="actions no-print">
       <a class="btn btn-primary" data-l="vi" href="docs/ANT-P_Giai_phap_mo_phong_VI.pdf" download>Tải bản PDF</a>
       <a class="btn btn-primary" data-l="en" href="docs/ANT-P_Simulation_Solution_EN.pdf" download>Download PDF</a>
@@ -86,11 +86,11 @@
     <article>
       <section id="overview">
         <h2><span data-l="vi">Tổng quan</span><span data-l="en">Overview</span></h2>
-        <p data-l="vi">AntennaSim là phần mềm mô phỏng điện từ toàn sóng dành cho antenna và mạch cao tần. Một dự án chứa hình học, vật liệu, cổng và thiết lập bộ giải; cùng một mô hình có thể chạy bằng nhiều phương pháp số khác nhau để đối chiếu. Lõi tính toán viết bằng C++ đa luồng, giao diện có tiếng Việt và tiếng Anh, đổi ngay khi đang chạy.</p>
-        <p data-l="en">AntennaSim is full-wave electromagnetic simulation software for antennas and RF structures. A project holds geometry, materials, ports and solver settings; the same model can be run with different numerical methods for cross-checking. The compute cores are multithreaded C++, and the interface switches between Vietnamese and English at any time.</p>
+        <p data-l="vi">ANT-S là phần mềm mô phỏng điện từ toàn sóng dành cho antenna và mạch cao tần. Một dự án chứa hình học, vật liệu, cổng và thiết lập bộ giải; cùng một mô hình có thể chạy bằng nhiều phương pháp số khác nhau để đối chiếu. Lõi tính toán viết bằng C++ đa luồng, giao diện có tiếng Việt và tiếng Anh, đổi ngay khi đang chạy.</p>
+        <p data-l="en">ANT-S is full-wave electromagnetic simulation software for antennas and RF structures. A project holds geometry, materials, ports and solver settings; the same model can be run with different numerical methods for cross-checking. The compute cores are multithreaded C++, and the interface switches between Vietnamese and English at any time.</p>
         <figure class="window">
           <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <img src="assets/img/ui-pattern-en.webp" width="1500" height="920" alt="AntennaSim: radiation pattern cuts and far-field table">
+          <img src="assets/img/ui-pattern-en.webp" width="1500" height="920" alt="ANT-S: radiation pattern cuts and far-field table">
         </figure>
         <figcaption><span data-l="vi">Mặt cắt búp sóng và bảng thông số trường xa của một dipole.</span><span data-l="en">Pattern cuts and far-field table for a dipole.</span></figcaption>
       </section>
@@ -185,12 +185,12 @@
 
       <section id="validation">
         <h2><span data-l="vi">Số liệu kiểm chứng</span><span data-l="en">Validation data</span></h2>
-        <p data-l="vi">AntennaSim có bộ kiểm thử tự động chạy lại trước mỗi bản phát hành. Một số kết quả tiêu biểu:</p>
-        <p data-l="en">AntennaSim has an automated test suite that is re-run before every release. Representative results:</p>
+        <p data-l="vi">ANT-S có bộ kiểm thử tự động chạy lại trước mỗi bản phát hành. Một số kết quả tiêu biểu:</p>
+        <p data-l="en">ANT-S has an automated test suite that is re-run before every release. Representative results:</p>
         <table class="kv">
           <thead><tr>
             <th scope="col"><span data-l="vi">Bài kiểm tra</span><span data-l="en">Test case</span></th>
-            <th scope="col">AntennaSim</th>
+            <th scope="col">ANT-S</th>
             <th scope="col"><span data-l="vi">Tham chiếu</span><span data-l="en">Reference</span></th>
             <th scope="col"><span data-l="vi">Sai lệch</span><span data-l="en">Deviation</span></th>
           </tr></thead>
@@ -233,7 +233,7 @@
               <td><span data-l="vi">Đo VNA trên mẫu thật, so với mô phỏng, đo trước chứng nhận; chuẩn bị hồ sơ và làm việc với phòng thử nghiệm được công nhận cho QCVN, CE-RED, FCC.</span><span data-l="en">VNA measurements on real hardware, compared with simulation, pre-compliance tests; technical file and coordination with accredited labs for QCVN, CE-RED and FCC.</span></td></tr>
             <tr><th scope="row"><span data-l="vi">Rà soát thiết kế</span><span data-l="en">Design review</span></th>
               <td><span data-l="vi">Kiểm tra layout antenna và mạch phối hợp của bạn trước khi đặt mạch in.</span><span data-l="en">A check of your antenna layout and matching network before boards are ordered.</span></td></tr>
-            <tr><th scope="row"><span data-l="vi">Trình diễn AntennaSim</span><span data-l="en">AntennaSim demonstration</span></th>
+            <tr><th scope="row"><span data-l="vi">Trình diễn ANT-S</span><span data-l="en">ANT-S demonstration</span></th>
               <td><span data-l="vi">Buổi giới thiệu phần mềm trên chính bài toán của bạn, theo yêu cầu.</span><span data-l="en">A walkthrough of the software on your own problem, on request.</span></td></tr>
           </tbody>
         </table>

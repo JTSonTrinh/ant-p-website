@@ -120,7 +120,7 @@
   });
   var trace = el("path", { "class": "trace", d: "" });
 
-  // so do tu cac bai kiem chung cua AntennaSim (docs/VALIDATION.md, docs/CST_COMPARISON.md)
+  // so do tu cac bai kiem chung cua ANT-S (docs/VALIDATION.md, docs/CST_COMPARISON.md)
   var DATA = {
     dipole: {
       title: { en: "Half-wave dipole, 1 GHz", vi: "Dipole nửa sóng, 1 GHz" },

@@ -20,6 +20,6 @@ Website ANT-P (Antenna Provider) – trang tĩnh song ngữ Việt / Anh, chạy
 
 `tools/` không lên GitHub (chỉ ảnh đã xử lý mới lên).
 
-## Demo mô phỏng (trong mục AntennaSim)
+## Demo mô phỏng (trong mục ANT-S)
 
 Trang đọc `assets/media/manifest.json` (danh sách clip: `name`, `title_vi/en`, `caption_vi/en`, `highlights` = các dòng số liệu song ngữ). Dựng lại manifest: `cd tools/media && ~/Desktop/AntennaSim/env_cad/bin/python build_manifest.py` và các file `assets/media/<name>.mp4`, `.webm`, `<name>-poster.webp`. Thiếu manifest thì khối này ẩn; clip thiếu poster hoặc thiếu cả hai file video thì bị bỏ. Clip tự chạy khi cuộn tới, dừng khi cuộn qua; máy bật "giảm chuyển động" thì chỉ hiện poster + nút phát.

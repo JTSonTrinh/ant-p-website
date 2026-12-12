@@ -4,8 +4,8 @@
    "name": "patch-current",
    "title_vi": "Dòng điện bề mặt trên anten patch",
    "title_en": "Surface current on a patch antenna",
-   "caption_vi": "Dòng điện mặt tức thời trên anten patch vi dải 2,45 GHz (đế Rogers RO4003C) tại tần số cộng hưởng, mô phỏng FDTD bằng AntennaSim. Dòng mạnh nhất ở giữa chiều dài cộng hưởng và đổi chiều mỗi nửa chu kỳ; trên đường cấp, sóng chạy vào patch.",
-   "caption_en": "Instantaneous surface current on a 2.45 GHz inset-fed microstrip patch (Rogers RO4003C) at resonance, simulated with AntennaSim FDTD. The current peaks at the middle of the resonant length and reverses every half cycle; a travelling wave runs along the feed line.",
+   "caption_vi": "Dòng điện mặt tức thời trên anten patch vi dải 2,45 GHz (đế Rogers RO4003C) tại tần số cộng hưởng, mô phỏng FDTD bằng ANT-S. Dòng mạnh nhất ở giữa chiều dài cộng hưởng và đổi chiều mỗi nửa chu kỳ; trên đường cấp, sóng chạy vào patch.",
+   "caption_en": "Instantaneous surface current on a 2.45 GHz inset-fed microstrip patch (Rogers RO4003C) at resonance, simulated with ANT-S FDTD. The current peaks at the middle of the resonant length and reverses every half cycle; a travelling wave runs along the feed line.",
    "highlights": [
     {
      "label_vi": "Cộng hưởng",
@@ -45,8 +45,8 @@
    "name": "pattern-3d",
    "title_vi": "Đồ thị bức xạ 3D",
    "title_en": "3D radiation pattern",
-   "caption_vi": "Đồ thị độ lợi 3D của anten Yagi-Uda 12 phần tử 2,45 GHz, tính bằng MoM dây của AntennaSim: búp chính hẹp 14,2 dBi, tỉ số trước/sau 26 dB, các búp phụ nhỏ quanh trục.",
-   "caption_en": "3D gain pattern of a 12-element 2.45 GHz Yagi-Uda antenna computed with AntennaSim wire MoM: a narrow 14.2 dBi main beam, 26 dB front-to-back ratio and small side lobes.",
+   "caption_vi": "Đồ thị độ lợi 3D của anten Yagi-Uda 12 phần tử 2,45 GHz, tính bằng MoM dây của ANT-S: búp chính hẹp 14,2 dBi, tỉ số trước/sau 26 dB, các búp phụ nhỏ quanh trục.",
+   "caption_en": "3D gain pattern of a 12-element 2.45 GHz Yagi-Uda antenna computed with ANT-S wire MoM: a narrow 14.2 dBi main beam, 26 dB front-to-back ratio and small side lobes.",
    "highlights": [
     {
      "label_vi": "Độ lợi",
@@ -86,8 +86,8 @@
    "name": "polarization",
    "title_vi": "Đánh giá phân cực tròn anten GNSS",
    "title_en": "Circular-polarization analysis of a GNSS antenna",
-   "caption_vi": "Anten patch vuông cắt góc, cấp một điểm, cho GNSS L1 (1575,42 MHz), mô phỏng FDTD bằng AntennaSim. Bên trái: điện trường bức xạ theo trục quay tròn, phân cực phải (RHCP); khi tần số rời xa 1575,42 MHz, đường tròn dẹt dần thành elip. Bên phải: độ lợi RHCP (đỏ) và LHCP (xanh) theo góc (dBic), tỉ số trục theo tần số (dB, MHz).",
-   "caption_en": "Single-feed corner-truncated square patch for GNSS L1 (1575.42 MHz), simulated with AntennaSim FDTD. Left: the radiated boresight electric field rotates as right-hand circular polarization (RHCP); away from 1575.42 MHz the circle flattens into an ellipse. Right: RHCP (red) and LHCP (blue) gain versus angle (dBic) and axial ratio versus frequency (dB, MHz).",
+   "caption_vi": "Anten patch vuông cắt góc, cấp một điểm, cho GNSS L1 (1575,42 MHz), mô phỏng FDTD bằng ANT-S. Bên trái: điện trường bức xạ theo trục quay tròn, phân cực phải (RHCP); khi tần số rời xa 1575,42 MHz, đường tròn dẹt dần thành elip. Bên phải: độ lợi RHCP (đỏ) và LHCP (xanh) theo góc (dBic), tỉ số trục theo tần số (dB, MHz).",
+   "caption_en": "Single-feed corner-truncated square patch for GNSS L1 (1575.42 MHz), simulated with ANT-S FDTD. Left: the radiated boresight electric field rotates as right-hand circular polarization (RHCP); away from 1575.42 MHz the circle flattens into an ellipse. Right: RHCP (red) and LHCP (blue) gain versus angle (dBic) and axial ratio versus frequency (dB, MHz).",
    "highlights": [
     {
      "label_vi": "Tỉ số trục tại 1575,42 MHz",
@@ -127,8 +127,8 @@
    "name": "field-wave",
    "title_vi": "Sóng điện từ lan ra từ dipole",
    "title_en": "Waves radiating from a dipole",
-   "caption_vi": "Điện trường quanh dipole nửa bước sóng 2,45 GHz trên mặt cắt chứa dipole, tính bằng MoM dây của AntennaSim; theo pha ωt, các mặt sóng tách khỏi anten và lan ra ngoài, không bức xạ dọc trục dipole.",
-   "caption_en": "Electric field around a 2.45 GHz half-wave dipole on a cut plane containing the dipole, computed with AntennaSim wire MoM; as ωt advances, wavefronts detach from the antenna and travel outwards, with a null along the dipole axis.",
+   "caption_vi": "Điện trường quanh dipole nửa bước sóng 2,45 GHz trên mặt cắt chứa dipole, tính bằng MoM dây của ANT-S; theo pha ωt, các mặt sóng tách khỏi anten và lan ra ngoài, không bức xạ dọc trục dipole.",
+   "caption_en": "Electric field around a 2.45 GHz half-wave dipole on a cut plane containing the dipole, computed with ANT-S wire MoM; as ωt advances, wavefronts detach from the antenna and travel outwards, with a null along the dipole axis.",
    "highlights": [
     {
      "label_vi": "Trở kháng vào",
@@ -203,8 +203,8 @@
    "name": "s11-converge",
    "title_vi": "Tối ưu tự động tần số cộng hưởng",
    "title_en": "Automatic resonance tuning",
-   "caption_vi": "Bộ tối ưu của AntennaSim chỉnh chiều dài patch qua 9 lần mô phỏng FDTD cho tới khi cộng hưởng rơi vào băng 2,4 GHz (vùng tô đỏ). Trục ngang: tần số (MHz), trục dọc: |S11| (dB).",
-   "caption_en": "AntennaSim's optimizer tunes the patch length over 9 FDTD runs until the resonance lands in the 2.4 GHz band (red). Horizontal axis: frequency (MHz); vertical axis: |S11| (dB).",
+   "caption_vi": "Bộ tối ưu của ANT-S chỉnh chiều dài patch qua 9 lần mô phỏng FDTD cho tới khi cộng hưởng rơi vào băng 2,4 GHz (vùng tô đỏ). Trục ngang: tần số (MHz), trục dọc: |S11| (dB).",
+   "caption_en": "ANT-S's optimizer tunes the patch length over 9 FDTD runs until the resonance lands in the 2.4 GHz band (red). Horizontal axis: frequency (MHz); vertical axis: |S11| (dB).",
    "highlights": [
     {
      "label_vi": "Số lần chạy FDTD",
