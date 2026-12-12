@@ -84,11 +84,36 @@
   },
   {
    "name": "polarization",
-   "title_vi": "Đánh giá phân cực",
-   "title_en": "Polarization analysis",
-   "caption_vi": "",
-   "caption_en": "",
-   "highlights": [],
+   "title_vi": "Đánh giá phân cực tròn anten GNSS",
+   "title_en": "Circular-polarization analysis of a GNSS antenna",
+   "caption_vi": "Anten patch cắt góc cho GNSS L1 (1575,42 MHz), mô phỏng FDTD bằng ANT-S. Bên trái: điện trường quay tròn phân cực phải (RHCP), dẹt dần thành elip khi lệch tần số. Bên phải: độ lợi RHCP (đỏ), LHCP (xanh) theo góc và tỉ số trục theo tần số.",
+   "caption_en": "Corner-truncated patch for GNSS L1 (1575.42 MHz), simulated with ANT-S FDTD. Left: the field rotates as right-hand circular polarization (RHCP) and flattens into an ellipse off frequency. Right: RHCP (red) and LHCP (blue) gain versus angle, and axial ratio versus frequency.",
+   "highlights": [
+    {
+     "label_vi": "Tỉ số trục tại 1575,42 MHz",
+     "label_en": "Axial ratio at 1575.42 MHz",
+     "value": "0.5",
+     "unit": "dB"
+    },
+    {
+     "label_vi": "Băng thông AR ≤ 3 dB",
+     "label_en": "AR ≤ 3 dB bandwidth",
+     "value": "7.0",
+     "unit": "MHz"
+    },
+    {
+     "label_vi": "Độ lợi RHCP",
+     "label_en": "RHCP gain",
+     "value": "5.9",
+     "unit": "dBic"
+    },
+    {
+     "label_vi": "Phân biệt phân cực chéo",
+     "label_en": "Cross-polar discrimination",
+     "value": "32",
+     "unit": "dB"
+    }
+   ],
    "duration_s": 10.0,
    "width": 1280,
    "height": 720,
