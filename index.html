@@ -1,443 +1,51 @@
-<!doctype html>
-<html lang="vi" data-lang="vi"
-  data-title-vi="ANT-P – Thiết kế và mô phỏng antenna"
-  data-title-en="ANT-P – Antenna design and simulation"
-  data-desc-vi="ANT-P (Antenna Provider) thiết kế antenna, phát triển trọn gói sản phẩm mobile và IoT, đo kiểm và hỗ trợ chứng nhận; mỗi antenna được kiểm chứng bằng mô phỏng điện từ toàn sóng trên ANT-S."
-  data-desc-en="ANT-P (Antenna Provider) designs antennas, develops complete mobile and IoT products, and supports testing and certification; every antenna is verified with full-wave electromagnetic simulation on ANT-S.">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ANT-P – Thiết kế và mô phỏng antenna</title>
-<meta name="description" content="ANT-P (Antenna Provider) thiết kế antenna, phát triển trọn gói sản phẩm mobile và IoT, đo kiểm và hỗ trợ chứng nhận; mỗi antenna được kiểm chứng bằng mô phỏng điện từ toàn sóng trên ANT-S.">
-<link rel="canonical" href="https://ant-p.com/">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="ANT-P – Antenna Provider">
-<meta property="og:description" content="Antenna design and full-wave EM simulation. Thiết kế và mô phỏng antenna.">
-<meta property="og:image" content="https://ant-p.com/assets/img/pattern3d-patch.webp">
-<meta property="og:url" content="https://ant-p.com/">
-<meta name="theme-color" content="#15233F">
-<script>
-/* chon ngon ngu som de khong nhay chu: ?lang= > lua chon da luu > ngon ngu trinh duyet */
-(function(){var l="vi";try{var q=new URLSearchParams(location.search).get("lang");var s=null;try{s=localStorage.getItem("antp-lang");}catch(e){}if(q==="vi"||q==="en")l=q;else if(s==="vi"||s==="en")l=s;else if(!/^vi/i.test(navigator.language||""))l="en";}catch(e){}document.documentElement.setAttribute("data-lang",l);document.documentElement.setAttribute("lang",l);})();
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
-</head>
-<body>
-<a class="skip" href="#main"><span data-l="vi">Bỏ qua tới nội dung</span><span data-l="en">Skip to content</span></a>
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi" data-title-vi="ANT-P – Tư vấn thiết kế, gỡ lỗi RF, thiết kế trọn gói" data-title-en="ANT-P – Design consulting, RF debugging, complete design" data-desc-vi="Tư vấn thiết kế RF, antenna và bo mạch, gỡ lỗi RF, thiết kế trọn gói thiết bị mobile và IoT. Mô phỏng trên phần mềm ANT-S tự viết, đo trong buồng đo riêng." data-desc-en="RF, antenna and board design consulting, RF debugging, and complete mobile and IoT device design. Simulated in our own ANT-S software, measured in our own chamber.">
+<head><meta charset="utf-8"><title>ANT-P – Tư vấn thiết kế, gỡ lỗi RF, thiết kế trọn gói</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Tư vấn thiết kế RF, antenna và bo mạch, gỡ lỗi RF, thiết kế trọn gói thiết bị mobile và IoT. Mô phỏng trên phần mềm ANT-S tự viết, đo trong buồng đo riêng."><meta name="theme-color" content="#0d1a30"><link rel="canonical" href="https://ant-p.com/"><link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><meta property="og:title" content="ANT-P – Design consulting, RF debugging, complete design"><meta property="og:description" content="RF, antenna and board design consulting, RF debugging, and complete mobile and IoT device design. Simulated in our own ANT-S software, measured in our own chamber."><meta property="og:image" content="https://ant-p.com/assets/anh/bo-mach.webp"><meta property="og:url" content="https://ant-p.com/">
+<script>(function(){var l="vi",d=document.documentElement;try{var q=new URLSearchParams(location.search).get("lang"),s=null;try{s=localStorage.getItem("antp-lang")}catch(e){}if(q==="vi"||q==="en")l=q;else if(s==="vi"||s==="en")l=s;else if(!/^vi/i.test(navigator.language||""))l="en"}catch(e){}d.setAttribute("data-lang",l);d.setAttribute("lang",l)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/site.css?v=a94dd72e"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "ANT-P Antenna Provider", "url": "https://ant-p.com/", "email": "contact@ant-p.com", "areaServed": "Worldwide", "address": {"@type": "PostalAddress", "addressCountry": "VN"}}</script></head>
+<body><a class="bo-qua" href="#noi-dung"><span data-l="vi">Bỏ qua tới nội dung</span><span data-l="en" lang="en">Skip to content</span></a>
+<header class="dau"><div class="w">
+<a class="hieu" href="./" aria-label="ANT-P"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="25" r="13" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6"/><circle cx="20" cy="25" r="6.5" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6"/><path d="M20 25C5 21 4 7 20 7s15 14 0 18z" fill="var(--logo,#C2362F)"/><circle cx="20" cy="25" r="2.3" fill="currentColor"/></svg><b>ANT-P</b><span>Antenna Provider</span></a>
+<nav id="nav" aria-label="Menu"><a href="tu-van/"><span data-l="vi">Tư vấn thiết kế</span><span data-l="en" lang="en">Design consulting</span></a><a href="go-loi-rf/"><span data-l="vi">Gỡ lỗi RF</span><span data-l="en" lang="en">RF debugging</span></a><a href="tron-goi/"><span data-l="vi">Thiết kế trọn gói</span><span data-l="en" lang="en">Complete design</span></a><a href="ant-s/">ANT-S</a><a href="#pc-brain">PC-Brain</a><a href="#lien-he"><span data-l="vi">Liên hệ</span><span data-l="en" lang="en">Contact</span></a></nav>
+<div class="ngu" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-set-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button><button type="button" data-set-lang="en" lang="en" aria-label="English">EN</button></div>
+<button class="mo" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>
+<main id="noi-dung"><section class="truot" id="truot" aria-label="ANT-P"><div class="tam on" data-tam><img src="assets/anh/tu-van.webp" alt="" fetchpriority=high><div class="w"><h2><span data-l="vi">Tư vấn thiết kế RF, antenna và bo mạch</span><span data-l="en" lang="en">RF, antenna and board design consulting</span></h2><p data-l="vi">Rà sơ đồ, layout và chỗ đặt antenna trước khi bạn trả tiền đặt mạch in.</p><p data-l="en" lang="en">Schematic, layout and antenna placement reviewed before you pay for boards.</p><p class="nut"><a class="btn btn-do" href="tu-van/"><span data-l="vi">Xem phần tư vấn</span><span data-l="en" lang="en">See consulting</span></a><a class="btn btn-vien" href="#lien-he" data-topic="tu-van"><span data-l="vi">Trao đổi về dự án</span><span data-l="en" lang="en">Discuss your project</span></a></p></div></div><div class="tam" data-tam inert><img src="assets/anh/go-loi.webp" alt="" loading=lazy><div class="w"><h2><span data-l="vi">Gỡ lỗi RF tới tận nguyên nhân</span><span data-l="en" lang="en">RF debugging down to the root cause</span></h2><p data-l="vi">Sóng yếu, lệch tần, nhiễu, trượt chứng nhận: đo trên mẫu của bạn, mô phỏng lại rồi mới sửa.</p><p data-l="en" lang="en">Weak range, detuning, interference, failed certification: we measure your hardware and simulate it before changing anything.</p><p class="nut"><a class="btn btn-do" href="go-loi-rf/"><span data-l="vi">Xem phần gỡ lỗi</span><span data-l="en" lang="en">See debugging</span></a><a class="btn btn-vien" href="#lien-he" data-topic="go-loi-rf"><span data-l="vi">Trao đổi về dự án</span><span data-l="en" lang="en">Discuss your project</span></a></p></div></div><div class="tam" data-tam inert><img src="assets/anh/tron-goi.webp" alt="" loading=lazy><div class="w"><h2><span data-l="vi">Thiết kế trọn gói, từ ý tưởng tới sản xuất</span><span data-l="en" lang="en">Complete design, from idea to production</span></h2><p data-l="vi">Mạch, PCB, antenna, firmware, vỏ, mẫu thử, đo kiểm và hồ sơ chứng nhận, một đầu mối.</p><p data-l="en" lang="en">Circuits, PCB, antenna, firmware, enclosure, prototypes, testing and certification file, from one team.</p><p class="nut"><a class="btn btn-do" href="tron-goi/"><span data-l="vi">Xem phần trọn gói</span><span data-l="en" lang="en">See complete design</span></a><a class="btn btn-vien" href="#lien-he" data-topic="tron-goi"><span data-l="vi">Trao đổi về dự án</span><span data-l="en" lang="en">Discuss your project</span></a></p></div></div><div class="dk"><div class="w"><div class="vach" aria-hidden="true"><i></i></div><span class="dem" aria-live="off"><b data-dem>01</b>/03</span>
+<button type="button" data-truoc aria-label="Trước / Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" data-sau aria-label="Sau / Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button><button type="button" data-nghi aria-label="Dừng hoặc chạy tiếp / Pause or play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></div></div></section>
+<section class="gt"><div class="w"><h1><span data-l="vi">Tư vấn thiết kế, gỡ lỗi RF và thiết kế trọn gói cho thiết bị không dây.</span><span data-l="en" lang="en">Design consulting, RF debugging and complete design for wireless devices.</span></h1><div><p data-l="vi">ANT-P làm cùng đội kỹ thuật của bạn, hoặc nhận cả sản phẩm: mạch, PCB, antenna, firmware, vỏ, đo kiểm và chứng nhận. Mỗi đề xuất đi kèm số liệu mô phỏng trên phần mềm ANT-S của chúng tôi hoặc số đo từ buồng đo riêng.</p><p data-l="en" lang="en">ANT-P works alongside your engineers, or takes on the whole product: circuits, PCB, antenna, firmware, enclosure, testing and certification. Every recommendation comes with simulation data from our own ANT-S software or measurements from our own chamber.</p><p class="nut"><a class="btn btn-do" href="#lien-he"><span data-l="vi">Trao đổi về dự án</span><span data-l="en" lang="en">Discuss your project</span></a><a class="btn btn-vien" href="#trieu-chung"><span data-l="vi">Thiết bị của bạn đang lỗi?</span><span data-l="en" lang="en">Is your device misbehaving?</span></a></p></div></div></section>
 
-<header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="ANT-P">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="25" r="13" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.6"/><circle cx="20" cy="25" r="6.5" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.6"/><path d="M20 25C5 21 4 7 20 7s15 14 0 18z" fill="#C2362F"/><circle cx="20" cy="25" r="2.3" fill="currentColor"/></svg>
-      <span class="brand-name">ANT-P</span>
-      <span class="brand-tag">Antenna Provider</span>
-    </a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span data-l="vi">Menu</span><span data-l="en">Menu</span></button>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="#services"><span data-l="vi">Dịch vụ</span><span data-l="en">Services</span></a>
-      <a href="#projects" id="nav-projects" hidden><span data-l="vi">Dự án</span><span data-l="en">Projects</span></a>
-      <a href="#ant-s">ANT-S</a>
-      <a href="#process"><span data-l="vi">Quy trình</span><span data-l="en">Process</span></a>
-      <a href="#validation"><span data-l="vi">Kiểm chứng</span><span data-l="en">Validation</span></a>
-      <a href="#contact"><span data-l="vi">Liên hệ</span><span data-l="en">Contact</span></a>
-      <span class="lang" role="group" aria-label="Language / Ngôn ngữ">
-        <button type="button" data-set-lang="vi" aria-pressed="true">VI</button>
-        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
-      </span>
-    </nav>
-  </div>
-</header>
+<section class="dv" id="dich-vu"><span id="services"></span><div class="w"><h2><span data-l="vi">Dịch vụ của chúng tôi</span><span data-l="en" lang="en">Our services</span></h2><ul class="o3"><li><a href="tu-van/"><img src="assets/anh/tu-van.webp" alt="" loading=lazy><div><h3><span data-l="vi">Tư vấn thiết kế</span><span data-l="en" lang="en">Design consulting</span></h3><p><span data-l="vi">Trước khi đặt mạch in</span><span data-l="en" lang="en">Before you order boards</span></p></div></a></li><li><a href="go-loi-rf/"><img src="assets/anh/go-loi.webp" alt="" loading=lazy><div><h3><span data-l="vi">Gỡ lỗi RF</span><span data-l="en" lang="en">RF debugging</span></h3><p><span data-l="vi">Khi mẫu đã có mà chạy sai</span><span data-l="en" lang="en">When hardware exists but misbehaves</span></p></div></a></li><li><a href="tron-goi/"><img src="assets/anh/tron-goi.webp" alt="" loading=lazy><div><h3><span data-l="vi">Thiết kế trọn gói</span><span data-l="en" lang="en">Complete design</span></h3><p><span data-l="vi">Từ ý tưởng tới lúc sản xuất được</span><span data-l="en" lang="en">From idea to a product you can build</span></p></div></a></li></ul><h3 class="phu" id="antenna"><span data-l="vi">Chỉ cần làm riêng phần antenna</span><span data-l="en" lang="en">Only the antenna part</span></h3><ul class="o4"><li><a href="ant-d/"><img src="assets/anh/mang-patch.webp" alt="" loading=lazy><div><h3>ANT-D<br><span data-l="vi">Thiết kế</span><span data-l="en" lang="en">Design</span></h3></div></a></li><li><a href="ant-s/"><img src="assets/media/field-wave-poster.webp" alt="" loading="lazy"><div><h3>ANT-S<br><span data-l="vi">Mô phỏng</span><span data-l="en" lang="en">Simulation</span></h3></div></a></li><li><a href="ant-m/"><img src="assets/anh/do-kiem.webp" alt="" loading=lazy><div><h3>ANT-M<br><span data-l="vi">Đo kiểm</span><span data-l="en" lang="en">Measurement</span></h3></div></a></li><li><a href="ant-v/"><img src="assets/media/pattern-3d-poster.webp" alt="" loading="lazy"><div><h3>ANT-V<br><span data-l="vi">Kiểm chứng</span><span data-l="en" lang="en">Verification</span></h3></div></a></li></ul></div></section>
 
-<main id="main">
+<section class="gl" id="trieu-chung"><div class="w"><div><h2><span data-l="vi">Thiết bị của bạn đang bị gì?</span><span data-l="en" lang="en">What is your device doing?</span></h2><p class="dan" data-l="vi">Năm lỗi RF thường gặp. Chọn lỗi gần nhất với bạn để xem nguyên nhân thường gặp và cách chúng tôi tìm ra.</p><p class="dan" data-l="en" lang="en">Five common RF faults. Pick the one closest to yours to see the usual causes and how we track them down.</p><figure class="hinh"><img src="assets/anh/go-loi.webp" alt="" loading=lazy></figure><p class="nut"><a class="btn btn-do" href="#lien-he" data-topic="go-loi-rf"><span data-l="vi">Gửi mô tả lỗi</span><span data-l="en" lang="en">Describe your fault</span></a><a class="btn btn-vien" href="go-loi-rf/"><span data-l="vi">Cách chúng tôi gỡ lỗi</span><span data-l="en" lang="en">How we debug</span></a></p></div><div class="benh"><details name="benh" open><summary><span data-l="vi">Sóng yếu, khoảng cách ngắn</span><span data-l="en" lang="en">Weak signal, short range</span></summary><dl><div><dt><span data-l="vi">Thường do</span><span data-l="en" lang="en">Usual causes</span></dt><dd><span data-l="vi">Antenna mất hiệu suất khi lắp vào vỏ, mặt đất quá nhỏ, hoặc mạch phối hợp được tính cho antenna đứng một mình.</span><span data-l="en" lang="en">The antenna loses efficiency inside the housing, the ground plane is too small, or the matching was worked out for the antenna on its own.</span></dd></div><div><dt><span data-l="vi">Cách chúng tôi tìm</span><span data-l="en" lang="en">How we find it</span></dt><dd><span data-l="vi">Đo S11 khi đã lắp vỏ, đo TRP và TIS, so với chỉ tiêu.</span><span data-l="en" lang="en">S11 with the enclosure fitted, TRP and TIS, compared with targets.</span></dd></div><div><dt><span data-l="vi">Cách sửa</span><span data-l="en" lang="en">Typical fix</span></dt><dd><span data-l="vi">Tính lại mạch phối hợp, dời antenna hoặc sửa mặt đất, rồi đo lại.</span><span data-l="en" lang="en">New matching network, a moved antenna or a changed ground plane, then measured again.</span></dd></div></dl></details><details name="benh"><summary><span data-l="vi">Lệch tần sau khi lắp vỏ, pin, màn hình</span><span data-l="en" lang="en">Detuned once the housing, battery or display is fitted</span></summary><dl><div><dt><span data-l="vi">Thường do</span><span data-l="en" lang="en">Usual causes</span></dt><dd><span data-l="vi">Nhựa vỏ, pin và màn hình ở gần kéo tần số cộng hưởng đi chỗ khác.</span><span data-l="en" lang="en">Plastic, battery and display close by pull the resonance away.</span></dd></div><div><dt><span data-l="vi">Cách chúng tôi tìm</span><span data-l="en" lang="en">How we find it</span></dt><dd><span data-l="vi">Mô phỏng có đủ vỏ và linh kiện quanh antenna, so với số đo của mẫu.</span><span data-l="en" lang="en">Simulation with the full housing and nearby parts, compared with your hardware.</span></dd></div><div><dt><span data-l="vi">Cách sửa</span><span data-l="en" lang="en">Typical fix</span></dt><dd><span data-l="vi">Chỉnh kích thước antenna hoặc mạch phối hợp cho đúng cấu hình đã lắp.</span><span data-l="en" lang="en">Antenna dimensions or matching tuned for the assembled device.</span></dd></div></dl></details><details name="benh"><summary><span data-l="vi">Máy thu kém nhạy khi mạch số chạy</span><span data-l="en" lang="en">Receiver goes deaf when the digital side runs</span></summary><dl><div><dt><span data-l="vi">Thường do</span><span data-l="en" lang="en">Usual causes</span></dt><dd><span data-l="vi">Hài của clock, DC-DC, màn hình hoặc bộ nhớ rơi đúng vào dải thu.</span><span data-l="en" lang="en">Harmonics of a clock, DC-DC converter, display or memory fall inside the receive band.</span></dd></div><div><dt><span data-l="vi">Cách chúng tôi tìm</span><span data-l="en" lang="en">How we find it</span></dt><dd><span data-l="vi">Đo độ nhạy khi bật và tắt từng khối để khoanh vùng nguồn nhiễu.</span><span data-l="en" lang="en">Sensitivity measured with each block on and off, to corner the noise source.</span></dd></div><div><dt><span data-l="vi">Cách sửa</span><span data-l="en" lang="en">Typical fix</span></dt><dd><span data-l="vi">Lọc, che chắn, đổi tần số clock hoặc sửa đường mạch.</span><span data-l="en" lang="en">Filtering, shielding, a different clock frequency or rerouting.</span></dd></div></dl></details><details name="benh"><summary><span data-l="vi">Wi-Fi, BLE, LTE, GNSS ảnh hưởng nhau</span><span data-l="en" lang="en">Wi-Fi, BLE, LTE and GNSS disturb each other</span></summary><dl><div><dt><span data-l="vi">Thường do</span><span data-l="en" lang="en">Usual causes</span></dt><dd><span data-l="vi">Các antenna đặt quá gần, thiếu bộ lọc, hoặc một khối phát đúng lúc khối kia thu.</span><span data-l="en" lang="en">Antennas too close together, missing filters, or one radio transmitting while another receives.</span></dd></div><div><dt><span data-l="vi">Cách chúng tôi tìm</span><span data-l="en" lang="en">How we find it</span></dt><dd><span data-l="vi">Đo cách ly giữa các antenna trong vỏ thật.</span><span data-l="en" lang="en">Isolation between antennas measured in the real housing.</span></dd></div><div><dt><span data-l="vi">Cách sửa</span><span data-l="en" lang="en">Typical fix</span></dt><dd><span data-l="vi">Vị trí mới, bộ lọc, hoặc lịch phát trong firmware.</span><span data-l="en" lang="en">New placement, filters, or transmit scheduling in firmware.</span></dd></div></dl></details><details name="benh"><summary><span data-l="vi">Trượt đo chứng nhận hoặc EMC</span><span data-l="en" lang="en">Failed certification or EMC</span></summary><dl><div><dt><span data-l="vi">Thường do</span><span data-l="en" lang="en">Usual causes</span></dt><dd><span data-l="vi">Hài của máy phát, rò qua cáp và khe vỏ, hoặc công suất vượt mức cho phép.</span><span data-l="en" lang="en">Transmitter harmonics, leakage through cables and housing gaps, or power over the limit.</span></dd></div><div><dt><span data-l="vi">Cách chúng tôi tìm</span><span data-l="en" lang="en">How we find it</span></dt><dd><span data-l="vi">Đọc báo cáo của phòng thử nghiệm rồi dựng lại điều kiện trượt.</span><span data-l="en" lang="en">We read the lab report, then recreate the failing condition.</span></dd></div><div><dt><span data-l="vi">Cách sửa</span><span data-l="en" lang="en">Typical fix</span></dt><dd><span data-l="vi">Chọn cách sửa ít tốn nhất và đo trước khi bạn nộp lại.</span><span data-l="en" lang="en">The least costly fix, checked before you resubmit.</span></dd></div></dl></details></div></div></section>
 
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <h1>
-        <span data-l="vi">Antenna được thiết kế và kiểm chứng bằng mô phỏng trước khi làm mẫu đầu tiên.</span>
-        <span data-l="en">Antennas designed and proven in simulation before your first prototype.</span>
-      </h1>
-      <p class="lead" data-l="vi">ANT-P thiết kế antenna và phát triển trọn gói sản phẩm mobile, IoT: từ mạch, PCB, firmware và antenna tới đo kiểm và chứng nhận. Mỗi antenna được mô phỏng điện từ toàn sóng trên ANT-S, nền tảng mô phỏng do chúng tôi tự phát triển, trước khi làm mẫu.</p>
-      <p class="lead" data-l="en">ANT-P designs antennas and develops complete mobile and IoT products: from circuits, PCBs, firmware and antennas to testing and certification. Every antenna is verified with full-wave electromagnetic simulation on ANT-S, the simulation platform we develop in-house, before a prototype is built.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#contact"><span data-l="vi">Trao đổi về dự án</span><span data-l="en">Discuss your project</span></a>
-        <a class="btn btn-ghost" href="simulation.html"><span data-l="vi">Xem giải pháp mô phỏng</span><span data-l="en">See the simulation solution</span></a>
-      </div>
-    </div>
+<section class="qt co-anh" id="quy-trinh"><div class="w"><figure class="hinh"><img src="assets/anh/tron-goi.webp" alt="" loading=lazy></figure><div><h2><span data-l="vi">Một dự án trọn gói diễn ra thế nào</span><span data-l="en" lang="en">How a complete project runs</span></h2><p class="dan" data-l="vi">Mỗi bước kết thúc bằng một kết quả bạn xem và duyệt được, nên sai lệch lộ ra trước khi tốn tiền làm mẫu.</p><p class="dan" data-l="en" lang="en">Each step ends with a result you can review and approve, so problems surface before money is spent on prototypes.</p><ol><li><h3><span data-l="vi">Yêu cầu</span><span data-l="en" lang="en">Requirements</span></h3><p data-l="vi">Dải tần, kích thước, vỏ máy, đầu cấp, chỉ tiêu độ lợi và hiệu suất, chứng nhận cần đạt.</p><p data-l="en" lang="en">Bands, size, enclosure, feed, gain and efficiency targets, required certifications.</p></li><li><h3><span data-l="vi">Phương án</span><span data-l="en" lang="en">Concept</span></h3><p data-l="vi">Chọn loại antenna, tính kích thước ban đầu, quét nhanh bằng MoM.</p><p data-l="en" lang="en">Antenna type selection, starting dimensions, quick MoM sweeps.</p></li><li><h3><span data-l="vi">Mô phỏng 3D</span><span data-l="en" lang="en">3D simulation</span></h3><p data-l="vi">Mô hình đủ PCB và vỏ máy, tối ưu, đối chiếu bằng bộ giải thứ hai.</p><p data-l="en" lang="en">Full model with PCB and enclosure, optimization, second-solver cross-check.</p></li><li><h3><span data-l="vi">Phối hợp và tích hợp</span><span data-l="en" lang="en">Matching and integration</span></h3><p data-l="vi">Mạch phối hợp bằng linh kiện thật, hướng dẫn layout.</p><p data-l="en" lang="en">Matching network with real parts, layout guidance.</p></li><li><h3><span data-l="vi">Đo kiểm</span><span data-l="en" lang="en">Testing</span></h3><p data-l="vi">Đo mẫu thật, so với mô phỏng, chỉnh lại; đo trước chứng nhận.</p><p data-l="en" lang="en">The prototype is measured, compared with simulation and retuned; pre-compliance tests.</p></li><li><h3><span data-l="vi">Chứng nhận và bàn giao</span><span data-l="en" lang="en">Certification and handover</span></h3><p data-l="vi">Hồ sơ cho phòng thử nghiệm, báo cáo, file sản xuất, file mô phỏng.</p><p data-l="en" lang="en">Test lab file, report, manufacturing files, simulation project files.</p></li></ol><p class="nut"><a class="btn btn-vien" href="tron-goi/"><span data-l="vi">Xem phạm vi trọn gói</span><span data-l="en" lang="en">See everything it covers</span></a></p></div></div></section>
 
-    <figure class="scope" aria-labelledby="scope-title">
-      <div class="scope-tabs" role="tablist" aria-label="Antenna">
-        <button type="button" role="tab" aria-selected="true" data-ant="dipole">Dipole</button>
-        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-ant="patch">Patch</button>
-        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-ant="yagi">Yagi</button>
-        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-ant="horn"><span data-l="vi">Loa (horn)</span><span data-l="en">Horn</span></button>
-      </div>
-      <svg id="scope-svg" viewBox="-12 -12 424 424" role="img" aria-label="Radiation pattern / Búp sóng bức xạ"></svg>
-      <p class="scope-title" id="scope-title">Dipole</p>
-      <dl class="readout" id="scope-readout"></dl>
-      <figcaption class="scope-note">
-        <span data-l="vi">Số đo lấy từ các bài kiểm chứng của ANT-S. Đường cong là mặt cắt mặt phẳng E minh họa, chuẩn hóa theo dB.</span>
-        <span data-l="en">Readouts come from ANT-S validation cases. The curve is an illustrative E-plane cut, normalized in dB.</span>
-      </figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="band band-white" id="services">
-  <div class="wrap split">
-    <div class="split-head">
-      <h2><span data-l="vi">Chúng tôi làm gì</span><span data-l="en">What we do</span></h2>
-      <p class="intro" data-l="vi">Từ ý tưởng sản phẩm tới thiết kế sẵn sàng sản xuất và đạt chứng nhận, kèm số liệu mô phỏng và đo kiểm để bạn ra quyết định.</p>
-      <p class="intro" data-l="en">From a product idea to a certified, production-ready design, with simulation and test data you can base decisions on.</p>
-    </div>
-    <ul class="svc">
-      <li>
-        <h3><span data-l="vi">Phát triển sản phẩm mobile và IoT từ đầu – phần cứng và firmware</span><span data-l="en">Mobile and IoT product development from scratch – hardware and firmware</span></h3>
-        <p data-l="vi">Từ ý tưởng tới sản phẩm sản xuất được: kiến trúc hệ thống, chọn linh kiện, thiết kế nguyên lý và PCB nhiều lớp (kể cả HDI), module SoM và bo mạch chủ, nguồn và quản lý pin, antenna và RF, firmware cho vi điều khiển và SoC (driver, kết nối không dây, cập nhật từ xa), vỏ cơ khí 3D, mẫu thử và hỗ trợ sản xuất.</p>
-        <p data-l="en">From idea to a manufacturable product: system architecture, component selection, schematic and multilayer PCB design (including HDI), SoM modules and carrier boards, power and battery management, antenna and RF, firmware for microcontrollers and SoCs (drivers, wireless connectivity, over-the-air updates), 3D mechanical enclosure, prototypes and production support.</p>
-        <p class="gets"><b data-l="vi">Bạn nhận:</b><b data-l="en">You receive:</b> <span data-l="vi">hồ sơ thiết kế đầy đủ (nguyên lý, PCB, Gerber, BOM, STEP), mã nguồn firmware, mẫu thử, tài liệu sản xuất.</span><span data-l="en">complete design package (schematic, PCB, Gerber, BOM, STEP), firmware source code, prototypes, production documents.</span></p>
-      </li>
-      <li>
-        <h3><span data-l="vi">Thiết kế antenna theo yêu cầu</span><span data-l="en">Custom antenna design</span></h3>
-        <p data-l="vi">Antenna in trên PCB (IFA, monopole, vòng), patch vi dải và mảng patch, antenna dây (dipole, Yagi, xoắn), loa và bộ cấp ống dẫn sóng – cho các dải từ sub-GHz (LoRa, NB-IoT) tới Wi-Fi, BLE, GNSS, LTE và băng X.</p>
-        <p data-l="en">Printed PCB antennas (IFA, monopole, loop), microstrip patches and patch arrays, wire antennas (dipole, Yagi, helix), horns and waveguide feeds – for bands from sub-GHz (LoRa, NB-IoT) to Wi-Fi, BLE, GNSS, LTE and X-band.</p>
-        <p class="gets"><b data-l="vi">Bạn nhận:</b><b data-l="en">You receive:</b> <span data-l="vi">footprint KiCad / Gerber / STEP, file Touchstone, báo cáo thiết kế.</span><span data-l="en">KiCad footprint / Gerber / STEP, Touchstone files, design report.</span></p>
-      </li>
-      <li>
-        <h3><span data-l="vi">Mô phỏng và kiểm chứng điện từ</span><span data-l="en">Electromagnetic simulation and verification</span></h3>
-        <p data-l="vi">S11, VSWR, trở kháng, độ lợi, hiệu suất, búp sóng 3D, phân cực, dòng điện mặt và trường gần. Kết quả quan trọng được đối chiếu bằng một bộ giải thứ hai để bắt lỗi mô hình.</p>
-        <p data-l="en">S11, VSWR, impedance, gain, efficiency, 3D patterns, polarization, surface currents and near fields. Key results are cross-checked with a second solver to catch modelling errors.</p>
-        <p class="gets"><b data-l="vi">Bạn nhận:</b><b data-l="en">You receive:</b> <span data-l="vi">báo cáo mô phỏng, file dự án, dữ liệu S-parameter và búp sóng.</span><span data-l="en">simulation report, project files, S-parameter and pattern data.</span></p>
-      </li>
-      <li>
-        <h3><span data-l="vi">Tích hợp antenna vào sản phẩm</span><span data-l="en">Integration into your product</span></h3>
-        <p data-l="vi">Nhập trực tiếp bo mạch KiCad nhiều lớp và vỏ máy STEP để đánh giá mặt đất, vùng cấm, linh kiện lân cận và cách cấp nguồn; đề xuất vị trí đặt antenna trước khi chốt layout.</p>
-        <p data-l="en">We import your multilayer KiCad board and STEP enclosure to evaluate the ground plane, keep-out area, nearby parts and feed; you get placement advice before the layout is frozen.</p>
-        <p class="gets"><b data-l="vi">Bạn nhận:</b><b data-l="en">You receive:</b> <span data-l="vi">nhận xét layout, phương án vị trí, ảnh hưởng của vỏ máy.</span><span data-l="en">layout review, placement options, enclosure impact.</span></p>
-      </li>
-      <li>
-        <h3><span data-l="vi">Mạch phối hợp trở kháng</span><span data-l="en">Matching network design</span></h3>
-        <p data-l="vi">Mô hình 3D của antenna được ghép với linh kiện R, L, C hoặc mô hình Touchstone của hãng trong sơ đồ mạch, rồi tối ưu giá trị linh kiện theo dải tần cần dùng.</p>
-        <p data-l="en">The 3D antenna model is combined with R, L, C parts or vendor Touchstone models in a schematic, and part values are optimized for your band.</p>
-        <p class="gets"><b data-l="vi">Bạn nhận:</b><b data-l="en">You receive:</b> <span data-l="vi">giá trị linh kiện chuẩn, độ lợi thực tế khi có mạch phối hợp.</span><span data-l="en">standard part values, realized gain with the matching network.</span></p>
-      </li>
-      <li>
-        <h3><span data-l="vi">Đo kiểm và hỗ trợ chứng nhận</span><span data-l="en">Testing and certification support</span></h3>
-        <p data-l="vi">Đo antenna và RF trên mẫu thật: S11, VSWR, trở kháng bằng máy phân tích mạng (VNA), so với mô phỏng và chỉnh lại mạch phối hợp; đo trước (pre-compliance) để giảm rủi ro trượt. Chuẩn bị hồ sơ kỹ thuật và làm việc với phòng thử nghiệm được công nhận để sản phẩm đạt chứng nhận hợp quy (QCVN) tại Việt Nam và các chứng nhận quốc tế như CE-RED, FCC.</p>
-        <p data-l="en">Antenna and RF measurements on real hardware: S11, VSWR and impedance with a vector network analyzer (VNA), compared with simulation and used to retune the matching network; pre-compliance tests to reduce the risk of failing. We prepare the technical file and work with accredited test labs so your product passes Vietnamese type approval (QCVN) and international certifications such as CE-RED and FCC.</p>
-        <p class="gets"><b data-l="vi">Bạn nhận:</b><b data-l="en">You receive:</b> <span data-l="vi">báo cáo đo, bảng so sánh đo / mô phỏng, hồ sơ kỹ thuật cho phòng thử nghiệm.</span><span data-l="en">test report, measured vs simulated comparison, technical file for the test lab.</span></p>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<!-- Du an thuc te: noi dung nap luc chay tu assets/data/projects.json (tao bang tools/prep_photos.py).
-     File rong / thieu -> ca muc nay va lien ket "Du an" tren menu deu an. -->
-<section class="band projects" id="projects" aria-labelledby="projects-title" hidden>
-  <div class="wrap">
-    <h2 id="projects-title"><span data-l="vi">Dự án thực tế</span><span data-l="en">Real projects</span></h2>
-    <p class="intro" data-l="vi">Ảnh chụp thật antenna, mạch in, sản phẩm RF, dự án và phép đo của ANT-P. Chọn một ảnh để xem lớn.</p>
-    <p class="intro" data-l="en">Real photos of ANT-P antennas, circuit boards, RF products, projects and measurements. Select a photo to enlarge it.</p>
-    <div class="pj-filter" role="group" data-aria-vi="Lọc theo nhóm" data-aria-en="Filter by category" aria-label="Lọc theo nhóm">
-      <button type="button" data-cat="all" aria-pressed="true"><span data-l="vi">Tất cả</span><span data-l="en">All</span><small></small></button>
-      <button type="button" data-cat="antenna" aria-pressed="false">Antenna<small></small></button>
-      <button type="button" data-cat="pcb" aria-pressed="false">PCB<small></small></button>
-      <button type="button" data-cat="rf" aria-pressed="false"><span data-l="vi">Sản phẩm RF</span><span data-l="en">RF products</span><small></small></button>
-      <button type="button" data-cat="projects" aria-pressed="false"><span data-l="vi">Dự án</span><span data-l="en">Projects</span><small></small></button>
-      <button type="button" data-cat="testing" aria-pressed="false"><span data-l="vi">Đo kiểm</span><span data-l="en">Testing</span><small></small></button>
-    </div>
-    <ul class="pj-grid" id="pj-grid"></ul>
-    <div class="pj-more">
-      <button class="btn btn-ghost" type="button" id="pj-more" hidden><span data-l="vi">Xem thêm</span><span data-l="en">Show more</span> <small></small></button>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="ant-s">
-  <span id="antennasim" aria-hidden="true"></span>
-  <div class="wrap">
-    <h2><span data-l="vi">ANT-S – nền tảng mô phỏng của chúng tôi</span><span data-l="en">ANT-S – our simulation platform</span></h2>
-    <p class="intro" data-l="vi">Phần mềm mô phỏng điện từ do ANT-P phát triển, gồm nhiều bộ giải trong một giao diện tiếng Việt và tiếng Anh. Mỗi bộ giải được kiểm chứng tự động với lý thuyết, NEC-2 và openEMS trước mỗi bản phát hành.</p>
-    <p class="intro" data-l="en">Electromagnetic simulation software developed by ANT-P, with several solvers in one Vietnamese / English interface. Every solver is checked automatically against theory, NEC-2 and openEMS before each release.</p>
-
-    <div class="sim-grid">
-      <figure class="window">
-        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img data-l="vi" src="assets/img/ui-s11-vi.webp" width="1500" height="920" loading="lazy" alt="Giao diện ANT-S: đồ thị S11 của dipole">
-        <img data-l="en" src="assets/img/ui-s11-en.webp" width="1500" height="920" loading="lazy" alt="ANT-S interface: dipole S11 plot">
-      </figure>
-      <ul class="checks">
-        <li data-l="vi"><b>5 bộ giải:</b> FDTD, MoM dây, MoM mặt, MoM phẳng microstrip và DGTD trên lưới tứ diện.</li>
-        <li data-l="en"><b>Five solvers:</b> FDTD, wire MoM, surface MoM, planar microstrip MoM and DGTD on tetrahedral meshes.</li>
-        <li data-l="vi"><b>Nhập dữ liệu thật:</b> bo mạch KiCad nhiều lớp, khối 3D STEP / IGES, deck NEC.</li>
-        <li data-l="en"><b>Real input data:</b> multilayer KiCad boards, STEP / IGES solids, NEC decks.</li>
-        <li data-l="vi"><b>Cổng như phần mềm thương mại:</b> lumped, wave port microstrip, cổng mode cho coax, CPW và ống dẫn sóng.</li>
-        <li data-l="en"><b>Commercial-grade ports:</b> lumped, microstrip wave ports, mode ports for coax, CPW and waveguides.</li>
-        <li data-l="vi"><b>Tối ưu và mạch phối hợp:</b> quét tham số, tối ưu, sơ đồ mạch ghép với mô hình 3D.</li>
-        <li data-l="en"><b>Optimization and matching:</b> parameter sweeps, optimizers, schematic co-simulation with the 3D model.</li>
-      </ul>
-    </div>
-
-    <h3 class="table-title" id="solver-table"><span data-l="vi">Chọn bộ giải theo bài toán</span><span data-l="en">The right solver for each problem</span></h3>
-    <table class="solvers" aria-labelledby="solver-table">
-      <thead>
-        <tr>
-          <th scope="col"><span data-l="vi">Bộ giải</span><span data-l="en">Solver</span></th>
-          <th scope="col"><span data-l="vi">Dùng cho</span><span data-l="en">Best for</span></th>
-          <th scope="col"><span data-l="vi">Điểm mạnh</span><span data-l="en">Strengths</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row">FDTD</th>
-          <td><span data-l="vi">Antenna trên PCB, patch, mọi cấu trúc có điện môi</span><span data-l="en">PCB antennas, patches, any structure with dielectrics</span></td>
-          <td><span data-l="vi">Băng rộng trong một lần chạy, lưới conformal cho kim loại cong, điện môi tán sắc, mặt phẳng đối xứng</span><span data-l="en">Broadband in one run, conformal meshing of curved metal, dispersive dielectrics, symmetry planes</span></td>
-        </tr>
-        <tr>
-          <th scope="row"><span data-l="vi">MoM dây</span><span data-l="en">Wire MoM</span></th>
-          <td><span data-l="vi">Dipole, Yagi, xoắn, antenna HF</span><span data-l="en">Dipoles, Yagis, helices, HF antennas</span></td>
-          <td><span data-l="vi">Nhanh hơn FDTD hàng chục lần, có tải RLC và đường truyền</span><span data-l="en">Tens of times faster than FDTD, RLC loads and transmission lines</span></td>
-        </tr>
-        <tr>
-          <th scope="row"><span data-l="vi">MoM mặt</span><span data-l="en">Surface MoM</span></th>
-          <td><span data-l="vi">Tấm kim loại, monopole trên mặt đất hữu hạn, tấm phản xạ</span><span data-l="en">Metal plates, monopoles on finite ground, reflectors</span></td>
-          <td><span data-l="vi">Không cần lưới không khí, dòng điện và trường gần chính xác</span><span data-l="en">No air mesh, accurate currents and near fields</span></td>
-        </tr>
-        <tr>
-          <th scope="row"><span data-l="vi">MoM phẳng</span><span data-l="en">Planar MoM</span></th>
-          <td><span data-l="vi">Mạch microstrip, patch trên đế</span><span data-l="en">Microstrip circuits, patches on a substrate</span></td>
-          <td><span data-l="vi">Hàm Green nhiều lớp, cổng có hiệu chuẩn</span><span data-l="en">Layered Green's functions, calibrated ports</span></td>
-        </tr>
-        <tr>
-          <th scope="row">DGTD</th>
-          <td><span data-l="vi">Hình học cong phức tạp, hốc cộng hưởng</span><span data-l="en">Complex curved geometry, cavities</span></td>
-          <td><span data-l="vi">Lưới tứ diện bám hình học, bộ giải miền thời gian thứ hai để đối chiếu</span><span data-l="en">Geometry-conforming tetrahedral mesh, an independent time-domain cross-check</span></td>
-        </tr>
-      </tbody>
-    </table>
-
-    <ul class="gallery">
-      <li class="wide"><img src="assets/img/pattern3d-patch.webp" width="872" height="654" loading="lazy" alt=""><span data-l="vi">Búp sóng 3D phủ trên antenna patch</span><span data-l="en">3D gain pattern over a patch antenna</span></li>
-      <li><img src="assets/img/field-patch.webp" width="791" height="593" loading="lazy" alt=""><span data-l="vi">Dòng từ tương đương trên patch</span><span data-l="en">Equivalent magnetic current over a patch</span></li>
-      <li><img src="assets/img/horn.webp" width="876" height="657" loading="lazy" alt=""><span data-l="vi">Loa hình chóp cấp bằng cổng ống dẫn sóng</span><span data-l="en">Pyramidal horn fed by a waveguide port</span></li>
-      <li><img src="assets/img/dipole-efield.webp" width="893" height="730" loading="lazy" alt=""><span data-l="vi">Mặt cắt trường E quanh dipole</span><span data-l="en">E-field cut around a dipole</span></li>
-      <li><img src="assets/img/patch-microstrip.webp" width="893" height="669" loading="lazy" alt=""><span data-l="vi">Patch cấp microstrip, wave port</span><span data-l="en">Microstrip-fed patch with a wave port</span></li>
-      <li><img src="assets/img/waveguide-ports.webp" width="781" height="586" loading="lazy" alt=""><span data-l="vi">Ống dẫn sóng chữ nhật, hai cổng mode</span><span data-l="en">Rectangular waveguide with two mode ports</span></li>
-      <li><img src="assets/img/coax-modeport.webp" width="753" height="565" loading="lazy" alt=""><span data-l="vi">Đường coax với cổng mode 2D</span><span data-l="en">Coax line with 2D mode ports</span></li>
-      <li><img src="assets/img/helix.webp" width="893" height="669" loading="lazy" alt=""><span data-l="vi">Búp sóng antenna xoắn (MoM)</span><span data-l="en">Helix antenna pattern (MoM)</span></li>
-      <li><img src="assets/img/cad-solids.webp" width="644" height="483" loading="lazy" alt=""><span data-l="vi">Nhân CAD: khối cong và phép boolean</span><span data-l="en">CAD kernel: curved solids and booleans</span></li>
-    </ul>
-
-    <!-- Demo mo phong: danh sach clip lay tu assets/media/manifest.json; thieu file -> khoi nay an -->
-    <div class="demos" id="sim-demos" hidden>
-      <h3 class="table-title" id="demos-title"><span data-l="vi">Demo mô phỏng</span><span data-l="en">Simulation demos</span></h3>
-      <p class="demos-note" data-l="vi">Các đoạn phim ngắn xuất trực tiếp từ ANT-S.</p>
-      <p class="demos-note" data-l="en">Short clips exported directly from ANT-S.</p>
-      <ul class="demo-grid" id="demo-grid" aria-labelledby="demos-title"></ul>
-    </div>
-
-    <div class="more">
-      <a class="btn btn-ghost" href="simulation.html"><span data-l="vi">Đọc giới thiệu giải pháp mô phỏng</span><span data-l="en">Read the simulation solution overview</span></a>
-      <a class="btn btn-ghost" data-l="vi" href="docs/ANT-P_Giai_phap_mo_phong_VI.pdf" download>Tải bản PDF</a>
-      <a class="btn btn-ghost" data-l="en" href="docs/ANT-P_Simulation_Solution_EN.pdf" download>Download PDF</a>
-    </div>
-  </div>
-</section>
-
-<section class="band band-white" id="process">
-  <div class="wrap">
-    <h2><span data-l="vi">Quy trình làm việc</span><span data-l="en">How a project runs</span></h2>
-    <p class="intro" data-l="vi">Mỗi bước kết thúc bằng một kết quả bạn có thể xem và duyệt, nên sai lệch được phát hiện trước khi tốn tiền làm mẫu.</p>
-    <p class="intro" data-l="en">Each step ends with a result you can review and approve, so problems surface before money is spent on prototypes.</p>
-    <ol class="steps">
-      <li>
-        <h3><span data-l="vi">Yêu cầu</span><span data-l="en">Requirements</span></h3>
-        <p data-l="vi">Dải tần, kích thước, vỏ máy, đầu cấp, chỉ tiêu độ lợi và hiệu suất, chứng nhận cần đạt.</p>
-        <p data-l="en">Bands, size, enclosure, feed, gain and efficiency targets, required certifications.</p>
-      </li>
-      <li>
-        <h3><span data-l="vi">Phương án</span><span data-l="en">Concept</span></h3>
-        <p data-l="vi">Chọn loại antenna, tính kích thước ban đầu, quét nhanh bằng MoM.</p>
-        <p data-l="en">Antenna type selection, starting dimensions, quick MoM sweeps.</p>
-      </li>
-      <li>
-        <h3><span data-l="vi">Mô phỏng 3D</span><span data-l="en">3D simulation</span></h3>
-        <p data-l="vi">Mô hình đủ PCB và vỏ máy, tối ưu, đối chiếu bằng bộ giải thứ hai.</p>
-        <p data-l="en">Full model with PCB and enclosure, optimization, second-solver cross-check.</p>
-      </li>
-      <li>
-        <h3><span data-l="vi">Phối hợp và tích hợp</span><span data-l="en">Matching and integration</span></h3>
-        <p data-l="vi">Mạch phối hợp bằng linh kiện thật, hướng dẫn layout.</p>
-        <p data-l="en">Matching network with real parts, layout guidance.</p>
-      </li>
-      <li>
-        <h3><span data-l="vi">Đo kiểm</span><span data-l="en">Testing</span></h3>
-        <p data-l="vi">Đo VNA trên mẫu, so với mô phỏng, chỉnh lại; đo trước chứng nhận.</p>
-        <p data-l="en">VNA measurement of the prototype, compared with simulation and retuned; pre-compliance tests.</p>
-      </li>
-      <li>
-        <h3><span data-l="vi">Chứng nhận và bàn giao</span><span data-l="en">Certification and handover</span></h3>
-        <p data-l="vi">Hồ sơ cho phòng thử nghiệm, báo cáo, file sản xuất, file mô phỏng.</p>
-        <p data-l="en">Test lab file, report, manufacturing files, simulation project files.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<section class="band" id="validation">
-  <div class="wrap">
-    <h2><span data-l="vi">Kết quả kiểm chứng</span><span data-l="en">Validation results</span></h2>
-    <p class="intro" data-l="vi">Một số bài trong bộ kiểm thử tự động của ANT-S, so với công thức sách giáo khoa và phần mềm tham chiếu độc lập.</p>
-    <p class="intro" data-l="en">A selection from ANT-S's automated test suite, compared with textbook formulas and independent reference software.</p>
-    <div class="table-scroll">
-      <table class="valid">
-        <thead>
-          <tr>
-            <th scope="col"><span data-l="vi">Bài kiểm tra</span><span data-l="en">Test case</span></th>
-            <th scope="col">ANT-S</th>
-            <th scope="col"><span data-l="vi">Tham chiếu</span><span data-l="en">Reference</span></th>
-            <th scope="col"><span data-l="vi">Sai lệch</span><span data-l="en">Deviation</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row"><span data-l="vi">Dipole nửa sóng – tần số cộng hưởng</span><span data-l="en">Half-wave dipole – resonance</span></th>
-            <td class="n"><span data-l="vi">0,991 GHz</span><span data-l="en">0.991 GHz</span></td>
-            <td><span data-l="vi">Lý thuyết</span><span data-l="en">Theory</span></td>
-            <td class="dev"><span data-l="vi">+0,1 %</span><span data-l="en">+0.1 %</span></td>
-          </tr>
-          <tr>
-            <th scope="row"><span data-l="vi">Dipole nửa sóng – hệ số định hướng, độ rộng búp</span><span data-l="en">Half-wave dipole – directivity, beamwidth</span></th>
-            <td class="n"><span data-l="vi">2,15 dBi / 78°</span><span data-l="en">2.15 dBi / 78°</span></td>
-            <td class="n"><span data-l="vi">2,15 dBi / 78°</span><span data-l="en">2.15 dBi / 78°</span></td>
-            <td class="dev"><span data-l="vi">0,00 dB</span><span data-l="en">0.00 dB</span></td>
-          </tr>
-          <tr>
-            <th scope="row"><span data-l="vi">Loa hình chóp 58 × 44 mm – hệ số định hướng</span><span data-l="en">Pyramidal horn 58 × 44 mm – directivity</span></th>
-            <td class="n"><span data-l="vi">14,8 dBi</span><span data-l="en">14.8 dBi</span></td>
-            <td class="n"><span data-l="vi">14,5 dBi (Balanis)</span><span data-l="en">14.5 dBi (Balanis)</span></td>
-            <td class="dev"><span data-l="vi">+0,3 dB</span><span data-l="en">+0.3 dB</span></td>
-          </tr>
-          <tr>
-            <th scope="row"><span data-l="vi">Coax PTFE 50 Ω – trở kháng đặc tính</span><span data-l="en">50 Ω PTFE coax – characteristic impedance</span></th>
-            <td class="n"><span data-l="vi">50,1 Ω</span><span data-l="en">50.1 Ω</span></td>
-            <td class="n"><span data-l="vi">50,0 Ω (công thức)</span><span data-l="en">50.0 Ω (formula)</span></td>
-            <td class="dev"><span data-l="vi">+0,2 %</span><span data-l="en">+0.2 %</span></td>
-          </tr>
-          <tr>
-            <th scope="row"><span data-l="vi">Bậc trở kháng coax 50 → 75 Ω – |S11|</span><span data-l="en">50 → 75 Ω coax step – |S11|</span></th>
-            <td class="n"><span data-l="vi">0,2054</span><span data-l="en">0.2054</span></td>
-            <td class="n"><span data-l="vi">0,2055 (lý thuyết)</span><span data-l="en">0.2055 (theory)</span></td>
-            <td class="dev"><span data-l="vi">−0,05 %</span><span data-l="en">−0.05 %</span></td>
-          </tr>
-          <tr>
-            <th scope="row"><span data-l="vi">Ống dẫn sóng WR-90, mode TE10 – tần số cắt</span><span data-l="en">WR-90 waveguide, TE10 – cutoff frequency</span></th>
-            <td class="n">FDTD</td>
-            <td><span data-l="vi">Giải tích</span><span data-l="en">Analytical</span></td>
-            <td class="dev"><span data-l="vi">−0,07 %</span><span data-l="en">−0.07 %</span></td>
-          </tr>
-          <tr>
-            <th scope="row"><span data-l="vi">Antenna patch – mô hình tham chiếu openEMS</span><span data-l="en">Patch antenna – openEMS reference model</span></th>
-            <td class="n">FDTD</td>
-            <td>openEMS</td>
-            <td class="dev"><span data-l="vi">+0,50 %</span><span data-l="en">+0.50 %</span></td>
-          </tr>
-          <tr>
-            <th scope="row"><span data-l="vi">Yagi 3 phần tử – hệ số định hướng</span><span data-l="en">3-element Yagi – directivity</span></th>
-            <td class="n"><span data-l="vi">8,28 dBi</span><span data-l="en">8.28 dBi</span></td>
-            <td class="n"><span data-l="vi">7,95–8,11 dBi (NEC-2)</span><span data-l="en">7.95–8.11 dBi (NEC-2)</span></td>
-            <td class="dev"><span data-l="vi">+0,2…0,3 dB</span><span data-l="en">+0.2…0.3 dB</span></td>
-          </tr>
-          <tr>
-            <th scope="row"><span data-l="vi">Dipole – đối chiếu chéo FDTD và MoM</span><span data-l="en">Dipole – FDTD vs MoM cross-check</span></th>
-            <td class="n">FDTD</td>
-            <td class="n">MoM</td>
-            <td class="dev"><span data-l="vi">f 0,7 %, D 0,01 dB</span><span data-l="en">f 0.7 %, D 0.01 dB</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="foot-note" data-l="vi">Tham chiếu: công thức trong Balanis, <i>Antenna Theory</i> và Pozar, <i>Microwave Engineering</i>; phần mềm mã nguồn mở NEC-2 và openEMS. Bộ kiểm thử chạy lại trước mỗi bản phát hành.</p>
-    <p class="foot-note" data-l="en">References: formulas from Balanis, <i>Antenna Theory</i>, and Pozar, <i>Microwave Engineering</i>; the open-source tools NEC-2 and openEMS. The suite is re-run before every release.</p>
-  </div>
-</section>
-
-<section class="band contact" id="contact">
-  <div class="wrap contact-grid">
-    <div>
-      <h2><span data-l="vi">Trao đổi về dự án của bạn</span><span data-l="en">Tell us about your project</span></h2>
-      <p class="intro" data-l="vi">Gửi email mô tả ngắn, chúng tôi trả lời kèm hướng tiếp cận và thời gian dự kiến.</p>
-      <p class="intro" data-l="en">Send a short description by email and we will reply with an approach and an estimated timeline.</p>
-      <!-- SUA: dia chi email lien he (can bat chuyen tiep email cho ten mien) -->
-      <a class="mail" href="mailto:contact@ant-p.com?subject=ANT-P%20project">contact@ant-p.com</a>
-      <dl>
-        <dt><span data-l="vi">Trang web</span><span data-l="en">Website</span></dt>
-        <dd>ant-p.com</dd>
-        <dt><span data-l="vi">Khu vực</span><span data-l="en">Location</span></dt>
-        <dd><span data-l="vi">Việt Nam – làm việc từ xa với khách hàng trong và ngoài nước</span><span data-l="en">Vietnam – working remotely with clients in Vietnam and abroad</span></dd>
-        <dt><span data-l="vi">Ngôn ngữ</span><span data-l="en">Languages</span></dt>
-        <dd><span data-l="vi">Tiếng Việt, tiếng Anh</span><span data-l="en">Vietnamese, English</span></dd>
-      </dl>
-    </div>
-    <div class="brief">
-      <h3><span data-l="vi">Nên gửi kèm</span><span data-l="en">Helpful to include</span></h3>
-      <p data-l="vi">Càng đủ thông tin, đánh giá ban đầu càng chính xác:</p>
-      <p data-l="en">The more you share, the more precise our first assessment:</p>
-      <ul>
-        <li data-l="vi">Dải tần và chuẩn vô tuyến (LoRa, Wi-Fi, LTE…)</li>
-        <li data-l="en">Bands and radio standards (LoRa, Wi-Fi, LTE…)</li>
-        <li data-l="vi">Kích thước bo, vỏ máy (file KiCad, STEP nếu có)</li>
-        <li data-l="en">Board size and enclosure (KiCad, STEP files if available)</li>
-        <li data-l="vi">Cách cấp nguồn: đầu nối, cáp, chip RF</li>
-        <li data-l="en">Feed: connector, cable, RF chip</li>
-        <li data-l="vi">Chỉ tiêu: độ lợi, hiệu suất, búp sóng</li>
-        <li data-l="en">Targets: gain, efficiency, pattern</li>
-        <li data-l="vi">Chứng nhận cần đạt (QCVN, CE, FCC…)</li>
-        <li data-l="en">Certifications needed (QCVN, CE, FCC…)</li>
-        <li data-l="vi">Số lượng và tiến độ mong muốn</li>
-        <li data-l="en">Volume and desired schedule</li>
-      </ul>
-      <a class="btn btn-light" href="mailto:contact@ant-p.com?subject=ANT-P%20project"><span data-l="vi">Gửi email</span><span data-l="en">Send an email</span></a>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="ANT-P">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="25" r="13" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.6"/><circle cx="20" cy="25" r="6.5" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.6"/><path d="M20 25C5 21 4 7 20 7s15 14 0 18z" fill="#E0463D"/><circle cx="20" cy="25" r="2.3" fill="currentColor"/></svg>
-      <span class="brand-name">ANT-P</span>
-    </a>
-    <span>© <span data-year>2026</span> ANT-P Antenna Provider</span>
-    <span class="right"><a href="simulation.html"><span data-l="vi">Giải pháp mô phỏng</span><span data-l="en">Simulation solution</span></a></span>
-  </div>
-</footer>
-
-<!-- hop xem anh lon (muc Du an thuc te) -->
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-cap" hidden>
-  <div class="lb-top">
-    <p class="lb-count" id="lb-count"></p>
-    <button class="lb-btn lb-close" type="button" data-aria-vi="Đóng" data-aria-en="Close" aria-label="Đóng">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-  </div>
-  <div class="lb-stage">
-    <div class="lb-media" id="lb-media"></div>
-    <button class="lb-btn lb-prev" type="button" data-aria-vi="Ảnh trước" data-aria-en="Previous photo" aria-label="Ảnh trước">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-    </button>
-    <button class="lb-btn lb-next" type="button" data-aria-vi="Ảnh sau" data-aria-en="Next photo" aria-label="Ảnh sau">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-    </button>
-  </div>
-  <p class="lb-cap" id="lb-cap"></p>
-</div>
-
-<script src="assets/js/site.js"></script>
-</body>
-</html>
+<section class="pm" id="phan-mem"><span id="ant-s"></span><span id="antennasim"></span><div class="w"><div class="doi"><h2><span data-l="vi">ANT-S, phần mềm mô phỏng do chúng tôi tự viết</span><span data-l="en" lang="en">ANT-S, simulation software we wrote ourselves</span></h2><div><p class="dan" data-l="vi">Mọi lời tư vấn đều cần con số. ANT-S tính antenna, mạch và bo mạch của bạn bằng sáu bộ giải khác nhau. Các đoạn phim dưới đây xuất thẳng từ phần mềm.</p><p class="dan" data-l="en" lang="en">Advice needs numbers behind it. ANT-S computes your antenna, circuits and board with six different solvers. The clips below are exported straight from the software.</p></div></div>
+<div class="demo" id="demo"><div class="may"><div class="khung"><video id="phim" muted loop playsinline preload="none" poster="assets/media/patch-current-poster.webp" width="1280" height="720"></video>
+<button type="button" id="phat" aria-label="Phát / Dừng, Play / Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M8 5v14l11-7z"/><path class="p2" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
+<dl id="phim-so"></dl><p id="phim-chu"></p></div>
+<div class="ds" role="group" aria-label="Demo"><button type="button" aria-pressed="true" data-clip="0"><img src="assets/media/patch-current-poster.webp" alt="" width="160" height="90" loading="lazy"><span><span data-l="vi">Dòng điện bề mặt trên anten patch</span><span data-l="en" lang="en">Surface current on a patch antenna</span></span></button><button type="button" aria-pressed="false" data-clip="1"><img src="assets/media/pattern-3d-poster.webp" alt="" width="160" height="90" loading="lazy"><span><span data-l="vi">Đồ thị bức xạ 3D</span><span data-l="en" lang="en">3D radiation pattern</span></span></button><button type="button" aria-pressed="false" data-clip="2"><img src="assets/media/polarization-poster.webp" alt="" width="160" height="90" loading="lazy"><span><span data-l="vi">Đánh giá phân cực tròn anten GNSS</span><span data-l="en" lang="en">Circular-polarization analysis of a GNSS antenna</span></span></button><button type="button" aria-pressed="false" data-clip="3"><img src="assets/media/field-wave-poster.webp" alt="" width="160" height="90" loading="lazy"><span><span data-l="vi">Sóng điện từ lan ra từ dipole</span><span data-l="en" lang="en">Waves radiating from a dipole</span></span></button><button type="button" aria-pressed="false" data-clip="4"><img src="assets/media/array-scan-poster.webp" alt="" width="160" height="90" loading="lazy"><span><span data-l="vi">Quét búp sóng mảng anten</span><span data-l="en" lang="en">Phased-array beam steering</span></span></button><button type="button" aria-pressed="false" data-clip="5"><img src="assets/media/s11-converge-poster.webp" alt="" width="160" height="90" loading="lazy"><span><span data-l="vi">Tối ưu tự động tần số cộng hưởng</span><span data-l="en" lang="en">Automatic resonance tuning</span></span></button></div></div><script type="application/json" id="phim-du-lieu">{"base": "assets/media/", "clips": [{"n": "patch-current", "t": ["Dòng điện bề mặt trên anten patch", "Surface current on a patch antenna"], "c": ["Dòng điện mặt tức thời trên anten patch vi dải 2,45 GHz (đế Rogers RO4003C) tại tần số cộng hưởng, mô phỏng FDTD bằng ANT-S. Dòng mạnh nhất ở giữa chiều dài cộng hưởng và đổi chiều mỗi nửa chu kỳ; trên đường cấp, sóng chạy vào patch.", "Instantaneous surface current on a 2.45 GHz inset-fed microstrip patch (Rogers RO4003C) at resonance, simulated with ANT-S FDTD. The current peaks at the middle of the resonant length and reverses every half cycle; a travelling wave runs along the feed line."], "s": [["Cộng hưởng", "Resonance", "2.45", "GHz"], ["S11 nhỏ nhất", "Minimum S11", "−17.7", "dB"], ["Độ lợi", "Gain", "6.2", "dBi"], ["Hiệu suất bức xạ", "Radiation efficiency", "83", "%"]]}, {"n": "pattern-3d", "t": ["Đồ thị bức xạ 3D", "3D radiation pattern"], "c": ["Đồ thị độ lợi 3D của anten Yagi-Uda 12 phần tử 2,45 GHz, tính bằng MoM dây của ANT-S: búp chính hẹp 14,2 dBi, tỉ số trước/sau 26 dB, các búp phụ nhỏ quanh trục.", "3D gain pattern of a 12-element 2.45 GHz Yagi-Uda antenna computed with ANT-S wire MoM: a narrow 14.2 dBi main beam, 26 dB front-to-back ratio and small side lobes."], "s": [["Độ lợi", "Gain", "14.2", "dBi"], ["Tỉ số trước/sau", "Front-to-back", "26.5", "dB"], ["Độ rộng búp −3 dB", "−3 dB beamwidth", "36° / 39°", ""], ["Thời gian giải", "Solve time", "2.7", "s"]]}, {"n": "polarization", "t": ["Đánh giá phân cực tròn anten GNSS", "Circular-polarization analysis of a GNSS antenna"], "c": ["Anten patch cắt góc cho GNSS L1 (1575,42 MHz), mô phỏng FDTD bằng ANT-S. Bên trái: điện trường quay tròn phân cực phải (RHCP), dẹt dần thành elip khi lệch tần số. Bên phải: độ lợi RHCP (đỏ), LHCP (xanh) theo góc và tỉ số trục theo tần số.", "Corner-truncated patch for GNSS L1 (1575.42 MHz), simulated with ANT-S FDTD. Left: the field rotates as right-hand circular polarization (RHCP) and flattens into an ellipse off frequency. Right: RHCP (red) and LHCP (blue) gain versus angle, and axial ratio versus frequency."], "s": [["Tỉ số trục tại 1575,42 MHz", "Axial ratio at 1575.42 MHz", "0.5", "dB"], ["Băng thông AR ≤ 3 dB", "AR ≤ 3 dB bandwidth", "7.0", "MHz"], ["Độ lợi RHCP", "RHCP gain", "5.9", "dBic"], ["Phân biệt phân cực chéo", "Cross-polar discrimination", "32", "dB"]]}, {"n": "field-wave", "t": ["Sóng điện từ lan ra từ dipole", "Waves radiating from a dipole"], "c": ["Điện trường quanh dipole nửa bước sóng 2,45 GHz trên mặt cắt chứa dipole, tính bằng MoM dây của ANT-S; theo pha ωt, các mặt sóng tách khỏi anten và lan ra ngoài, không bức xạ dọc trục dipole.", "Electric field around a 2.45 GHz half-wave dipole on a cut plane containing the dipole, computed with ANT-S wire MoM; as ωt advances, wavefronts detach from the antenna and travel outwards, with a null along the dipole axis."], "s": [["Trở kháng vào", "Input impedance", "74.5 + j1.1", "Ω"], ["S11 (50 Ω)", "S11 (50 Ω)", "−14.1", "dB"], ["Độ định hướng", "Directivity", "2.14", "dBi"]]}, {"n": "array-scan", "t": ["Quét búp sóng mảng anten", "Phased-array beam steering"], "c": ["Mảng 8 anten patch 2,45 GHz quét búp sóng từ −45° đến +45° bằng lệch pha giữa các phần tử. Đồ thị bức xạ là tổ hợp các đồ thị nhúng của từng phần tử, mô phỏng FDTD đầy đủ cả ghép tương hỗ.", "8-element 2.45 GHz patch array steering its beam from −45° to +45° by phasing the elements. The pattern is the superposition of FDTD-simulated embedded element patterns, including mutual coupling."], "s": [["Độ lợi thực khi quét 0°", "Realized gain at 0°", "14.0", "dBi"], ["Độ lợi thực khi quét 45°", "Realized gain at 45°", "11.8", "dBi"], ["Ghép giữa 2 phần tử kề", "Adjacent coupling", "−15.7", "dB"], ["Lưới FDTD (triệu ô)", "FDTD mesh (million cells)", "4.4", ""]]}, {"n": "s11-converge", "t": ["Tối ưu tự động tần số cộng hưởng", "Automatic resonance tuning"], "c": ["Bộ tối ưu của ANT-S chỉnh chiều dài patch qua 9 lần mô phỏng FDTD cho tới khi cộng hưởng rơi vào băng 2,4 GHz (vùng tô đỏ). Trục ngang: tần số (MHz), trục dọc: |S11| (dB).", "ANT-S's optimizer tunes the patch length over 9 FDTD runs until the resonance lands in the 2.4 GHz band (red). Horizontal axis: frequency (MHz); vertical axis: |S11| (dB)."], "s": [["Số lần chạy FDTD", "FDTD runs", "9", ""], ["Chiều dài patch cuối", "Final patch length", "32.67", "mm"], ["Cộng hưởng đạt", "Resonance reached", "2.450", "GHz"], ["Tổng thời gian", "Total time", "369", "s"]]}]}</script>
+<div class="hang"><div class="cta"><a class="btn btn-do" href="#lien-he" data-topic="ants"><span data-l="vi">Hỏi về ANT-S</span><span data-l="en" lang="en">Ask about ANT-S</span></a><p><b><span data-l="vi">ANT-S miễn phí cho mục đích phi thương mại.</span><span data-l="en" lang="en">ANT-S is free for non-commercial use.</span></b> <span data-l="vi">Dùng cho mục đích thương mại thì cần được chúng tôi đồng ý trước.</span><span data-l="en" lang="en">Commercial use needs our permission first.</span> <a href="#lien-he" data-topic="ants"><span data-l="vi">Liên hệ để xin phép</span><span data-l="en" lang="en">Contact us to ask</span></a>.</p><p><span data-l="vi">Bản tải về chưa mở.</span><span data-l="en" lang="en">The download is not open yet.</span></p></div><a class="btn btn-vien" href="ant-s/"><span data-l="vi">Số liệu kiểm chứng và giới hạn</span><span data-l="en" lang="en">Validation data and limits</span></a></div></div></section>
+<section class="pcb" id="pc-brain"><div class="w"><figure class="hinh"><img src="assets/anh/bo-mach.webp" alt="" loading=lazy></figure>
+<div><h2><span data-l="vi">PC-Brain, cả nhóm cùng vẽ trên một bo mạch</span><span data-l="en" lang="en">PC-Brain, a whole team drawing on one board</span></h2><p class="dan" data-l="vi">Phần mềm vẽ PCB theo nhóm chúng tôi phát triển từ KiCad. Người này đi dây, người kia thấy ngay trên máy mình. Bo vẽ xong đưa sang ANT-S để mô phỏng.</p><p class="dan" data-l="en" lang="en">Team PCB design software we developed from KiCad. One person routes and the others see it on their own screens. The finished board then goes into ANT-S for simulation.</p><p class="nho" data-l="vi">PC-Brain đang được phát triển, chưa mở bản tải về.</p><p class="nho" data-l="en" lang="en">PC-Brain is in development; there is no download yet.</p><p class="nut"><a class="btn btn-vien" href="#lien-he" data-topic="pcb"><span data-l="vi">Hỏi về PC-Brain</span><span data-l="en" lang="en">Ask about PC-Brain</span></a></p></div></div></section>
+<section class="lh" id="lien-he"><img src="assets/anh/bo-mach.webp" alt="" loading=lazy><div class="w">
+<div class="lh1"><h2><span data-l="vi">Kể cho chúng tôi về sản phẩm của bạn</span><span data-l="en" lang="en">Tell us about your product</span></h2>
+<p data-l="vi">Vài dòng là đủ để bắt đầu. Chúng tôi trả lời kèm hướng làm và thời gian dự kiến.</p><p data-l="en" lang="en">A few lines are enough to start. We reply with an approach and an estimated timeline.</p>
+<p><a class="thu" href="mailto:contact@ant-p.com">contact@ant-p.com</a></p>
+<p class="nho" data-l="vi">Tiếng Việt hoặc tiếng Anh đều được. Nếu có, gửi kèm file KiCad, STEP, chỉ tiêu độ lợi, hiệu suất và số lượng dự kiến.</p><p class="nho" data-l="en" lang="en">Vietnamese or English is fine. If you have them, attach KiCad and STEP files, gain and efficiency targets, and expected volume.</p></div>
+<form id="soan" novalidate>
+<label class="o" for="chu-de"><span data-l="vi">Bạn cần</span><span data-l="en" lang="en">You need</span><select id="chu-de"><option value="tu-van" data-vi="Tư vấn thiết kế" data-en="Design consulting">Tư vấn thiết kế</option><option value="go-loi-rf" data-vi="Gỡ lỗi RF" data-en="RF debugging">Gỡ lỗi RF</option><option value="tron-goi" data-vi="Thiết kế trọn gói" data-en="Complete design">Thiết kế trọn gói</option><option value="d" data-vi="Thiết kế antenna" data-en="Antenna design">Thiết kế antenna</option><option value="s" data-vi="Thuê mô phỏng" data-en="Simulation work">Thuê mô phỏng</option><option value="ants" data-vi="Phần mềm ANT-S" data-en="ANT-S software">Phần mềm ANT-S</option><option value="m" data-vi="Đo kiểm antenna, OTA" data-en="Antenna and OTA measurement">Đo kiểm antenna, OTA</option><option value="v" data-vi="Kiểm chứng, chứng nhận" data-en="Verification, certification">Kiểm chứng, chứng nhận</option><option value="pcb" data-vi="Phần mềm PC-Brain" data-en="PC-Brain software">Phần mềm PC-Brain</option></select></label>
+<fieldset><legend><span data-l="vi">Dải tần</span><span data-l="en" lang="en">Bands</span></legend><div class="chon"><label><input type="checkbox" id="dai0" name="dai" data-vi="Sub-GHz" data-en="Sub-GHz"><span>Sub-GHz</span></label><label><input type="checkbox" id="dai1" name="dai" data-vi="GNSS" data-en="GNSS"><span>GNSS</span></label><label><input type="checkbox" id="dai2" name="dai" data-vi="LTE" data-en="LTE"><span>LTE</span></label><label><input type="checkbox" id="dai3" name="dai" data-vi="Wi-Fi / BLE" data-en="Wi-Fi / BLE"><span>Wi-Fi / BLE</span></label><label><input type="checkbox" id="dai4" name="dai" data-vi="5G" data-en="5G"><span>5G</span></label><label><input type="checkbox" id="dai5" name="dai" data-vi="mmWave" data-en="mmWave"><span>mmWave</span></label></div></fieldset>
+<fieldset><legend><span data-l="vi">Bạn đang có</span><span data-l="en" lang="en">You already have</span></legend><div class="chon"><label><input type="checkbox" id="co0" name="co" data-vi="Mới có ý tưởng" data-en="Just an idea"><span><span data-l="vi">Mới có ý tưởng</span><span data-l="en" lang="en">Just an idea</span></span></label><label><input type="checkbox" id="co1" name="co" data-vi="File PCB (KiCad…)" data-en="PCB files (KiCad…)"><span><span data-l="vi">File PCB (KiCad…)</span><span data-l="en" lang="en">PCB files (KiCad…)</span></span></label><label><input type="checkbox" id="co2" name="co" data-vi="File vỏ STEP" data-en="STEP enclosure"><span><span data-l="vi">File vỏ STEP</span><span data-l="en" lang="en">STEP enclosure</span></span></label><label><input type="checkbox" id="co3" name="co" data-vi="Mẫu thật" data-en="Hardware samples"><span><span data-l="vi">Mẫu thật</span><span data-l="en" lang="en">Hardware samples</span></span></label><label><input type="checkbox" id="co4" name="co" data-vi="Báo cáo đo" data-en="Test reports"><span><span data-l="vi">Báo cáo đo</span><span data-l="en" lang="en">Test reports</span></span></label></div></fieldset>
+<label class="o" for="ta"><span data-l="vi">Mô tả ngắn</span><span data-l="en" lang="en">Short description</span><textarea id="ta" rows="4"></textarea></label>
+<label class="o" for="han"><span data-l="vi">Thời điểm cần xong</span><span data-l="en" lang="en">When you need it</span><input id="han" type="text"></label>
+<div class="gui"><a class="btn btn-toi" id="mo-thu" href="mailto:contact@ant-p.com"><span data-l="vi">Mở email soạn sẵn</span><span data-l="en" lang="en">Open a ready-made email</span></a><button type="button" class="btn btn-vien" id="chep"><span data-l="vi">Chép nội dung</span><span data-l="en" lang="en">Copy the text</span></button></div>
+<p class="nho" id="bao" role="status"><span data-l="vi">Trang này không tự gửi gì. Thư mở trong ứng dụng email của bạn để bạn xem lại rồi gửi.</span><span data-l="en" lang="en">This page sends nothing by itself. The email opens in your own mail app for you to check and send.</span></p>
+</form></div></section></main>
+<footer class="cuoi"><div class="w">
+<div><a class="hieu" href="./" aria-label="ANT-P"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="25" r="13" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6"/><circle cx="20" cy="25" r="6.5" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6"/><path d="M20 25C5 21 4 7 20 7s15 14 0 18z" fill="var(--logo,#C2362F)"/><circle cx="20" cy="25" r="2.3" fill="currentColor"/></svg><b>ANT-P</b></a><p><span data-l="vi">Antenna, RF và sản phẩm không dây. Làm việc tại Việt Nam, nhận việc từ xa trong và ngoài nước.</span><span data-l="en" lang="en">Antennas, RF and wireless products. Based in Vietnam, working remotely with clients at home and abroad.</span></p><p><a href="mailto:contact@ant-p.com">contact@ant-p.com</a></p></div>
+<nav aria-label="Dịch vụ / Services"><h2><span data-l="vi">Dịch vụ</span><span data-l="en" lang="en">Services</span></h2><a href="tu-van/"><span data-l="vi">Tư vấn thiết kế</span><span data-l="en" lang="en">Design consulting</span></a><a href="go-loi-rf/"><span data-l="vi">Gỡ lỗi RF</span><span data-l="en" lang="en">RF debugging</span></a><a href="tron-goi/"><span data-l="vi">Thiết kế trọn gói</span><span data-l="en" lang="en">Complete design</span></a><a href="#lien-he"><span data-l="vi">Liên hệ</span><span data-l="en" lang="en">Contact</span></a></nav>
+<nav aria-label="Antenna"><h2>Antenna</h2><a href="ant-d/">ANT-D <span data-l="vi">Thiết kế</span><span data-l="en" lang="en">Design</span></a><a href="ant-s/">ANT-S <span data-l="vi">Mô phỏng</span><span data-l="en" lang="en">Simulation</span></a><a href="ant-m/">ANT-M <span data-l="vi">Đo kiểm</span><span data-l="en" lang="en">Measurement</span></a><a href="ant-v/">ANT-V <span data-l="vi">Kiểm chứng</span><span data-l="en" lang="en">Verification</span></a></nav>
+<nav aria-label="Phần mềm / Software"><h2><span data-l="vi">Phần mềm và tài liệu</span><span data-l="en" lang="en">Software and documents</span></h2><a href="ant-s/">ANT-S</a><a href="#pc-brain">PC-Brain</a><a href="docs/ANT-P_Giai_phap_mo_phong_VI.pdf"><span data-l="vi">Giải pháp mô phỏng, PDF tiếng Việt</span><span data-l="en" lang="en">Simulation solution, PDF in Vietnamese</span></a><a href="docs/ANT-P_Simulation_Solution_EN.pdf"><span data-l="vi">Giải pháp mô phỏng, PDF tiếng Anh</span><span data-l="en" lang="en">Simulation solution, PDF in English</span></a></nav>
+</div><p class="w ban">© <span data-year>2026</span> ANT-P Antenna Provider. <span data-l="vi">Ảnh nền và ảnh cảnh làm việc là ảnh minh họa. Hình và phim mô phỏng xuất từ ANT-S.</span><span data-l="en" lang="en">Background and workbench pictures are illustrations. Simulation images and clips are exported from ANT-S.</span></p></footer>
+<script src="assets/site.js?v=a94dd72e"></script></body></html>
